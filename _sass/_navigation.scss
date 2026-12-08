@@ -176,6 +176,8 @@
   position: relative;
   min-width: 250px;
   background: $background-color;
+  // clip, not hidden: hidden would turn overflow-y into auto and cut off the .hidden-links dropdown
+  overflow-x: clip;
 
   a {
     display: block;

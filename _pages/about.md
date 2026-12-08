@@ -15,44 +15,500 @@ redirect_from:
 {% endif %}
 {% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
 
+<style>
+.ri-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:1.3em;
+  margin:0;
+}
+.ri-grid .ri-item::before{
+  content:"";
+  display:block;
+  width:28px;
+  height:3px;
+  background:#4a6fa5;
+  border-radius:2px;
+  margin-bottom:0.7em;
+}
+.ri-grid .ri-title{
+  margin:0 0 0.45em;
+  font-weight:700;
+  line-height:1.3;
+  color:#1f2937;
+}
+.ri-grid .ri-desc{
+  margin:0;
+  color:#64748b;
+  font-size:0.95em;
+  line-height:1.6;
+}
+.ri-grid .ri-desc > strong{ color:#334155; }
+
+/* one link colour for the whole article; the > above keeps nested
+   <strong> from overriding it on bold links */
+.page__content a{ color:rgba(15,23,42,.8); }
+
+.page__content .hero-eyebrow{
+  margin:0 0 0.6em;
+  font-family:Menlo,Consolas,monospace;
+  font-size:0.85em;
+  letter-spacing:0.06em;
+  color:#8a8a8a;
+}
+.hero-rule{
+  margin:0 0 1.1em;
+  border:0;
+  border-top:1px solid #e2e8f0;
+  height:0;
+  background:none;
+}
+.page__content .hero-hook{
+  margin:0 0 0.9em;
+  font-size:1.05em;
+  font-weight:700;
+  line-height:1.45;
+  color:rgba(15,23,42,.88);
+}
+.hero-bio p{
+  margin:0 0 0.8em;
+  color:#64748b;
+  line-height:1.65;
+}
+.hero-bio p:last-child{ margin-bottom:0; }
+.hero-bio p > strong{ color:#334155; }
+.page__content{ padding-bottom:4rem; }
+.page__content h1{ margin-top:2.8em; }
+@media (max-width:37.5em){
+  .page__content h1{ margin-top:2.2em; }
+}
+.page__content h1[id="research-interests"]{
+  font-size:1.15em;
+  margin:2.2em 0 0.9em;
+  padding-bottom:0;
+  border-bottom:0;
+}
+.page__content .ri-grid + p{ margin-top:1.6em; }
+.page__content .ri-grid + p,
+.page__content .ri-grid + p + p{ color:#64748b; }
+.page__content .news-scroll{
+  max-height:16.5em;
+  overflow-y:auto;
+  padding-bottom:2.5em;
+  -webkit-mask-image:linear-gradient(to bottom, #000 calc(100% - 2.5em), transparent);
+          mask-image:linear-gradient(to bottom, #000 calc(100% - 2.5em), transparent);
+  scrollbar-width:thin;
+  scrollbar-color:#cbd5e1 transparent;
+}
+.page__content .news-scroll ul{ margin-bottom:0; }
+.page__content .news-scroll li{
+  margin-bottom:0.65em;
+  color:rgba(15,23,42,.8);
+  line-height:1.65;
+}
+.page__content .news-scroll li > strong{ color:rgba(15,23,42,.8); }
+.news-date{
+  font-family:Menlo,Consolas,monospace;
+  font-size:0.85em;
+  letter-spacing:0.02em;
+  color:rgba(100,116,139,.6);
+  margin-right:0.15em;
+}
+.page__content .news-scroll .venue{ color:#c01818; font-weight:700; white-space:nowrap; }
+
+.page__content .ri-grid + p > strong,
+.page__content .ri-grid + p + p > strong{ color:#334155; }
+
+.page__content .paper-box-text p,
+.page__content .paper-box-text li{ color:#64748b; }
+.page__content .paper-box-text a{ color:#0f172a; }
+.page__content .paper-box-text p:first-child a{ font-weight:600; }
+.page__content .paper-box-text p > strong,
+.page__content .paper-box-text li > strong{ color:#0f172a; font-weight:600; }
+.page__content .paper-box .paper-box-image img{
+  aspect-ratio:16 / 9;
+  object-fit:contain;
+  background:#fff;
+  padding:6px;
+  box-sizing:border-box;
+}
+.page__content .pub-note{ margin:0; color:#64748b; }
+.page__content .paper-box{ padding:1.5em 0; }
+.page__content .paper-box .badge{
+  position:static;
+  display:inline-block;
+  margin:0 0 0.45em;
+  padding:0.1em 0.6em;
+  border-radius:4px;
+  font-size:0.72rem;
+  line-height:1.5;
+}
+@media (min-width:500px){
+  .page__content .paper-box .paper-box-image{ max-width:30%; }
+  .page__content .paper-box .paper-box-text{ max-width:70%; }
+}
+
+.page__content .experience-grid{ display:grid; gap:0.95rem; }
+.page__content .experience-card{
+  display:flex;
+  gap:1rem;
+  padding:1rem;
+  border:1px solid #e5eaf0;
+  border-left:4px solid #d9e5f4;
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 10px 26px rgba(24,42,70,.06);
+}
+.page__content .experience-card.edu-card{ align-items:center; padding:0.8rem 1rem; }
+.page__content .edu-card .company-logo{ width:64px; height:64px; padding:0.45rem; border-radius:12px; }
+.page__content .edu-card .company-logo img{ max-width:52px; max-height:52px; }
+.page__content .experience-card.highlight{
+  border-left-color:#4a6fa5;
+  background:linear-gradient(90deg,#f7fbff 0%,#fff 38%);
+}
+.page__content .company-logo{
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  width:92px;
+  height:92px;
+  padding:0.7rem;
+  box-sizing:border-box;
+  border:1px solid #edf1f6;
+  border-radius:14px;
+  background:#fff;
+}
+.page__content .company-logo img{ max-width:76px; max-height:64px; object-fit:contain; }
+.page__content .experience-content{ flex:1 1 auto; min-width:0; }
+.page__content .experience-header{
+  display:flex;
+  gap:0.75rem;
+  justify-content:space-between;
+  align-items:flex-start;
+}
+.page__content .experience-company{ color:#0f172a; font-weight:800; }
+.page__content .experience-role{ color:#64748b; font-size:0.9rem; }
+.page__content .experience-date{ color:#94a3b8; font-size:0.82rem; font-weight:700; white-space:nowrap; }
+.page__content .experience-content ul{ margin:0.62rem 0 0; padding-left:1.1rem; }
+.page__content .experience-content li{ margin-bottom:0.28rem; color:#64748b; font-size:0.92rem; line-height:1.45; }
+@media (max-width:37.5em){
+  .page__content .experience-card,
+  .page__content .experience-header{ display:block; }
+  .page__content .company-logo{ margin-bottom:0.75rem; }
+}
+
+.page__content .skills-wrap{ container:skills / inline-size; }
+.page__content .skills-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0.95rem;
+}
+@container skills (min-width:52rem){
+  .page__content .skills-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@container skills (max-width:28rem){
+  .page__content .skills-grid{ grid-template-columns:1fr; }
+}
+.page__content .skill-card{
+  padding:1rem 1.1rem 1.1rem;
+  border:1px solid #e5eaf0;
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 10px 26px rgba(24,42,70,.06);
+}
+.page__content .skill-label{
+  margin-bottom:0.6rem;
+  font-family:Menlo,Consolas,monospace;
+  font-size:0.74rem;
+  letter-spacing:0.02em;
+  color:#8a8a8a;
+}
+.page__content .skill-text{ color:#334155; font-size:0.88rem; line-height:1.6; }
+
+.page__content .contact-wrap{ container:contact / inline-size; }
+.page__content .contact-grid{ display:grid; gap:1.2rem 2rem; }
+@container contact (min-width:40rem){
+  .page__content .contact-grid{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; }
+}
+.page__content .contact-intro{ margin:0 0 0.9rem; color:#64748b; line-height:1.65; }
+.page__content .contact-links{ margin:0; padding:0; list-style:none; }
+.page__content .contact-links li{ margin:0 0 0.45rem; }
+.page__content .contact-links i{ margin-right:0.45rem; color:#64748b; }
+.page__content .contact-card{
+  padding:1rem 1.2rem;
+  border:1px solid #e5eaf0;
+  border-radius:16px;
+  background:#f8fafc;
+}
+.page__content .contact-card-title{ margin:0 0 0.45rem; font-weight:700; color:#1f2937; }
+.page__content .contact-card p{ margin:0 0 0.6rem; color:#64748b; font-size:0.92rem; line-height:1.6; }
+.page__content .contact-card ul{ margin:0; padding-left:1.1rem; }
+.page__content .contact-card li{ margin-bottom:0.25rem; color:#334155; font-size:0.92rem; }
+</style>
+
 <span class='anchor' id='about-me'></span>
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. Suspendisse condimentum, libero vel tempus mattis, risus risus vulputate libero, elementum fermentum mi neque vel nisl. Maecenas facilisis maximus dignissim. Curabitur mattis vulputate dui, tincidunt varius libero luctus eu. Mauris mauris nulla, scelerisque eget massa id, tincidunt congue felis. Sed convallis tempor ipsum rhoncus viverra. Pellentesque nulla orci, accumsan volutpat fringilla vitae, maximus sit amet tortor. Aliquam ultricies odio ut volutpat scelerisque. Donec nisl nisl, porttitor vitae pharetra quis, fringilla sed mi. Fusce pretium dolor ut aliquam consequat. Cras volutpat, tellus accumsan mattis molestie, nisl lacus tempus massa, nec malesuada tortor leo vel quam. Aliquam vel ex consectetur, vehicula leo nec, efficitur eros. Donec convallis non urna quis feugiat.
+<p class="hero-eyebrow">LLM Inference Optimization Expert · Tencent Hy</p>
 
-My research interest includes neural machine translation and computer vision. I have published more than 100 papers at the top international AI conferences with total <a href='https://scholar.google.com/citations?user=DhtAFkwAAAAJ'>google scholar citations <strong><span id='total_cit'>260000+</span></strong></a> (You can also use google scholar badge <a href='https://scholar.google.com/citations?user=DhtAFkwAAAAJ'><img src="https://img.shields.io/endpoint?url={{ url | url_encode }}&logo=Google%20Scholar&labelColor=f6f6f6&color=9cf&style=flat&label=citations"></a>).
+<p class="hero-hook">I optimize large models for faster inference at production scale.</p>
 
+<hr class="hero-rule">
+
+<div class="hero-bio" markdown="1">
+
+Hi, I am **Hong Liu**. I am an **LLM Inference Optimization Expert** in the **Hy AI Infra** Department at [**Tencent**](https://www.tencent.com/en-us/), working on model compression and inference acceleration. Previously, I worked on LLM/AIGC acceleration across cloud and on-device platforms at **ByteDance**. I received my bachelor's degree from UESTC and my master's from Tsinghua University.
+
+My work focuses on efficient deployment of large models, especially through **low-bit quantization, speculative decoding, and sparse attention**. I am a core contributor to [AngelSlim](https://github.com/Tencent/AngelSlim), an open-source model compression toolkit, and [AngelSpec](https://github.com/Tencent/AngelSpec), a production-grade, large-scale training framework for speculative decoding.
+</div>
+# Research Interests
+
+<div class="ri-grid">
+  <div class="ri-item">
+    <p class="ri-title">Model Compression</p>
+    <p class="ri-desc"><strong>Low-bit PTQ, QAT, and distillation</strong> for LLMs and VLMs, covering weights, activations, KV cache, and attention. Token sparsity and pruning for MLLMs. Quantization, cache optimization, and sparse attention for AIGC models.</p>
+  </div>
+  <div class="ri-item">
+    <p class="ri-title">Speculative Decoding</p>
+    <p class="ri-desc">Drafter <strong>architecture design and optimization</strong>, from multi-token prediction (MTP) to Block Parallel Speculative Decoding, targeting long-context serving and high-concurrency workloads. Drafter <strong>training</strong>, with production-grade frameworks that scale to large models and long contexts.</p>
+  </div>
+  <div class="ri-item">
+    <p class="ri-title">Efficient Architectures</p>
+    <p class="ri-desc"><strong>Sparse attention and kernel co-design</strong> for long-context inference. Lightweight model design, training, and optimization for both cloud serving and on-device deployment.</p>
+  </div>
+</div>
+
+At Tencent, I work on model compression, speculative decoding, and software-hardware co-optimization for the **Hy** model family — **Hy3**, **Hy4**, and **Hy4 flash** — cutting serving cost and latency in production. I designed [**DFly2**](https://arxiv.org/abs/2611.34776), the built-in drafter in the Hy4 series, and built [**AngelSpec**](https://github.com/Tencent/AngelSpec), the large-scale training framework behind it.
+
+My academic work spans AAAI, ICLR, DAC, and IEEE TCSVT, with a focus on practical efficiency methods that transfer from papers to production systems.
 
 # 🔥 News
-- *2022.02*: &nbsp;🎉🎉 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. 
-- *2022.02*: &nbsp;🎉🎉 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. 
 
-# 📝 Publications 
+<div class="news-scroll" markdown="1">
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">CVPR 2016</div><img src='images/500x300.png' alt="sym" width="100%"></div></div>
+- <span class="news-date">[26/11]</span> [**PIVOT**](https://arxiv.org/abs/2607.24593), training-free Query-Group Indexing for DSA, is accepted by <span class="venue">AAAI 2027</span>.
+- <span class="news-date">[26/11]</span> We designed and open-sourced [**DFly2**](https://arxiv.org/abs/2611.34776), [**Hy4**](https://huggingface.co/tencent/Hy4)'s built-in drafter — up to **4.2×** faster in agentic, long-context serving.
+- <span class="news-date">[26/08]</span> [**FOCUS**](https://arxiv.org/abs/2608.01847), a lightweight scale-learning method for MXFP4 and NVFP4 quantization, is released.
+- <span class="news-date">[26/07]</span> We open-sourced [**AngelSpec**](https://github.com/Tencent/AngelSpec) ([paper](https://arxiv.org/abs/2607.25852)), a production-grade drafter training framework, and released **Hy3**'s [**MTP**](https://huggingface.co/tencent/Hy3) and [**DFly**](https://huggingface.co/AngelSlim/Hy3-DFly-Block8) drafters.
+- <span class="news-date">[26/07]</span> [**D-cut**](https://arxiv.org/abs/2607.14647), adaptive verification depth pruning for batched speculative decoding, is released.
+- <span class="news-date">[26/07]</span> [**CoSA**](https://arxiv.org/abs/2607.25291), proxy-kernel co-designed sparse attention, is released — up to **2.53×** faster prefill at 128K.
+- <span class="news-date">[26/07]</span> We supported DFlash for [**HunyuanOCR-1.5**](https://arxiv.org/abs/2607.04884) — up to **2.14×** faster OCR decoding in vLLM.
+- <span class="news-date">[26/06]</span> [**IDPruner**](https://arxiv.org/abs/2602.13315) and [**SA-MAP**](https://doi.org/10.20944/preprints202606.0741.v1), token compression for vision and speech LLMs, are released.
+- <span class="news-date">[26/05]</span> We supported 2-bit QAT with distillation for the [**Hy-MT2**](https://arxiv.org/abs/2605.22064) translation models.
+- <span class="news-date">[25/08]</span> [**ERTACache**](https://arxiv.org/abs/2508.21091), a cache-reuse method for diffusion inference, is accepted by <span class="venue">ICLR 2026</span>.
+
+</div>
+
+# 📝 Selected Publications
+
+The full list is available on my [Google Scholar]({{ site.author.googlescholar }}).
+{: .pub-note}
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='images/dfly2.svg' alt="DFly2 overview" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-[Deep Residual Learning for Image Recognition](https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf)
+[DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity](https://arxiv.org/abs/2611.34776)
 
-**Kaiming He**, Xiangyu Zhang, Shaoqing Ren, Jian Sun
+**Hong Liu**, Rui Cen, Junhan Shi, Lin Niu, Runzhi Fan, Zhaojing Zhou, Haodi Lei, Jiebin Zhang, Saiyong Yang, Junqiang Zheng, Zhenghai Xue, Guanghua Yu, Jianchen Zhu
 
-[**Project**](https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=DhtAFkwAAAAJ&citation_for_view=DhtAFkwAAAAJ:ALROH1vI_8AC) <strong><span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span></strong>
-- Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. 
+[**Code**](https://github.com/Tencent/AngelSpec)
+
+- **TL;DR**: On Hy4 flash, DFly2 beats DFlash and DSpark across 19 benchmarks, averaging 12% and 30% faster than DSpark on long-context and agentic tasks, with up to 4.2× speedup.
 </div>
 </div>
 
-- [Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet](https://github.com), A, B, C, **CVPR 2020**
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">AAAI 2027</div><img src='images/pivot.png' alt="PIVOT overview" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
 
-# 🎖 Honors and Awards
-- *2021.10* Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. 
-- *2021.09* Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. 
+[PIVOT: Efficient Query-Group Indexing for Token-Level Sparse Attention](https://arxiv.org/abs/2607.24593)
 
-# 📖 Educations
-- *2019.06 - 2022.04 (now)*, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. 
-- *2015.09 - 2019.06*, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. 
+**Hong Liu**, Yuan Cheng, Lin Niu, Yi Su, Yufei Xue, Anmin Liu, Guanghua Yu, Jianchen Zhu
 
-# 💬 Invited Talks
-- *2021.06*, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. 
-- *2021.03*, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.  \| [\[video\]](https://github.com/)
+- **TL;DR**: A training-free, drop-in DSA indexer that shares one prefix scan across nearby queries, speeding up indexing by up to 4× and end-to-end inference by up to 1.6×.
+</div>
+</div>
 
-# 💻 Internships
-- *2019.05 - 2020.02*, [Lorem](https://github.com/), China.
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='images/focus.png' alt="FOCUS overview" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[FOCUS: FP4 Optimization via Coupled-Relaxation and Dual-Granularity Scaling](https://arxiv.org/abs/2608.01847)
+
+Xianglong Yan, **Hong Liu**<sup>*</sup>, Chengzhu Bao, Tianao Zhang, Guanghua Yu, Jianchen Zhu, Yulun Zhang
+
+[**Code**](https://github.com/Tencent/AngelSlim) · **Role**: co-first author · <sup>*</sup> equal contribution
+
+- **TL;DR**: Frees the never-stored quantization scale from the hardware format and learns it end-to-end at sub-block granularity, recovering 98.2% of FP16 accuracy on Qwen3-4B under NVFP4 with no inference overhead.
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='images/angelspec.png' alt="AngelSpec DFly overview" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[AngelSpec: Towards Real-World High Performance Inference with Speculative Decoding](https://arxiv.org/abs/2607.25852)
+
+**Hong Liu**, Rui Cen, Junhan Shi, Guangshuo Qin, Jiebin Zhang, Tianyu Liu, Runzhi Fan, Guoliang Zhao, Ruobing Xie, Kai Zhang, Song Liu, Guanghua Yu, Jianchen Zhu
+
+[**Code**](https://github.com/Tencent/AngelSpec) · [**Docs**](https://angelspec.readthedocs.io)
+
+- **TL;DR**: A production-grade, large-scale training framework unifying MTP and block-parallel speculative decoding; its DFly drafter lifts accepted length by about 30% on Hy3-A21B, for a 1.98–2.40× speedup at concurrency 4–64.
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Preprint 2026</div><img src='images/samap.png' alt="SA-MAP overview" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[SA-MAP: Similarity-Attention Boosted Token Compression via Merging-and-Pruning for Efficient Speech LLMs](https://doi.org/10.20944/preprints202606.0741.v1)
+
+**Hong Liu**, Rui Cen, Guanghua Yu, Jianchen Zhu
+
+[**Code**](https://github.com/Tencent/AngelSlim/tree/SA-MAP)
+
+- **TL;DR**: A plug-and-play token compressor for speech LLMs that merges similar adjacent tokens, then prunes for diversity, reaching 50% lossless token reduction on audio understanding and 40% on ASR with marginal WER loss.
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2026</div><img src='images/ertacache.png' alt="ERTACache framework" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[ERTACache: Error Rectification and Timesteps Adjustment for Efficient Diffusion](https://arxiv.org/abs/2508.21091)
+
+Xurui Peng, Chenqian Yan, **Hong Liu**<sup>*</sup>, Rui Ma, Fangmin Chen, Xing Wang, Zhihua Wu, Songwei Liu, Mingbao Lin
+
+**Role**: co-first author · <sup>*</sup> equal contribution
+
+- **TL;DR**: Decomposes diffusion caching error into feature-shift and step-amplification components and rectifies both, reaching up to 2× speedup with preserved or improved visual quality, including on Wan2.1 video generation.
+</div>
+</div>
+
+# 💼 Work Experiences
+
+<div class="experience-grid">
+  <div class="experience-card highlight">
+    <div class="company-logo"><img src="images/logos/hunyuan.svg" alt="Tencent Hy logo"></div>
+    <div class="experience-content">
+      <div class="experience-header">
+        <div>
+          <div class="experience-company">Tencent · Hy AI Infra</div>
+          <div class="experience-role">LLM Inference Optimization Expert</div>
+        </div>
+        <div class="experience-date">2025.10 - Present</div>
+      </div>
+      <ul>
+        <li><em>Speculative decoding.</em> Designed <a href="https://arxiv.org/abs/2611.34776"><strong>DFly2</strong></a>, Hy4’s built-in drafter, and <a href="https://github.com/Tencent/AngelSpec"><strong>AngelSpec</strong></a>, a production-grade, large-scale training framework.</li>
+        <li><em>Quantization.</em> Built PTQ and a lightweight QAT framework for weights, activations, and KV cache, and proposed <a href="https://arxiv.org/abs/2608.01847"><strong>FOCUS</strong></a> for FP4.</li>
+        <li><em>Sparse attention.</em> Accelerated DSA-style sparse LLMs for long-context inference, including <a href="https://arxiv.org/abs/2607.24593"><strong>PIVOT</strong></a>.</li>
+        <li><em>Delivery.</em> Shipped compression and acceleration for text, vision-language, and speech models, open-sourced in <a href="https://github.com/Tencent/AngelSlim"><strong>AngelSlim</strong></a>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="experience-card">
+    <div class="company-logo"><img src="images/logos/bytedance.svg" alt="ByteDance logo"></div>
+    <div class="experience-content">
+      <div class="experience-header">
+        <div>
+          <div class="experience-company">ByteDance · Data</div>
+          <div class="experience-role">AI Platform · High-Performance Computing</div>
+        </div>
+        <div class="experience-date">2024.01 - 2025.10</div>
+      </div>
+      <ul>
+        <li><em>AIGC.</em> Accelerated image and video generation models with quantization, sparsity, and cache optimization.</li>
+        <li><em>LLM.</em> Accelerated server-side inference with model compression and speculative decoding, and on-device inference with quantization, sparsity, and lightweight architecture design and training.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="experience-card">
+    <div class="company-logo"><img src="images/logos/huawei.svg" alt="Huawei logo"></div>
+    <div class="experience-content">
+      <div class="experience-header">
+        <div>
+          <div class="experience-company">Huawei · HiSilicon</div>
+          <div class="experience-role">AI Perception and CPU Energy Efficiency</div>
+        </div>
+        <div class="experience-date">2020.07 - 2024.01</div>
+      </div>
+      <ul>
+        <li><em>Perception.</em> Researched AI perception and sensor algorithms.</li>
+        <li><em>Power.</em> Optimized CPU energy efficiency.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+# 🧰 Skills
+
+<div class="skills-wrap">
+<div class="skills-grid">
+  <div class="skill-card">
+    <div class="skill-label">Model Acceleration</div>
+    <div class="skill-text">Speculative decoding (MTP, EAGLE-3, DFlash, DFly), sparse attention, cache reuse, and token pruning for LLM, VLM, speech, and AIGC inference.</div>
+  </div>
+  <div class="skill-card">
+    <div class="skill-label">Model Compression</div>
+    <div class="skill-text">PTQ, QAT, and distillation in FP8, INT8, and MXFP4/NVFP4; weight, activation, KV cache, and attention quantization; sparsity and lightweight architecture design.</div>
+  </div>
+  <div class="skill-card">
+    <div class="skill-label">SW/HW Co-Design</div>
+    <div class="skill-text">Kernel co-designed sparse attention, hardware-aware low-bit quantization, CPU energy-efficiency optimization, and custom accelerator design.</div>
+  </div>
+  <div class="skill-card">
+    <div class="skill-label">Tools &amp; Frameworks</div>
+    <div class="skill-text">Python, PyTorch, vLLM, DeepSpeed ZeRO-3, FSDP, and Mooncake; distributed training and serving stacks for large models.</div>
+  </div>
+</div>
+</div>
+
+# 📖 Education
+
+<div class="experience-grid">
+  <div class="experience-card edu-card">
+    <div class="company-logo"><img src="images/logos/tsinghua.png" alt="Tsinghua University logo"></div>
+    <div class="experience-content">
+      <div class="experience-header">
+        <div>
+          <div class="experience-company">Tsinghua University</div>
+          <div class="experience-role">M.S. in Electronic Science and Technology</div>
+        </div>
+        <div class="experience-date">2017.09 - 2020.06</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="experience-card edu-card">
+    <div class="company-logo"><img src="images/logos/uestc.png" alt="UESTC logo"></div>
+    <div class="experience-content">
+      <div class="experience-header">
+        <div>
+          <div class="experience-company">University of Electronic Science and Technology of China (UESTC)</div>
+          <div class="experience-role">B.S. in Electronic Information Science and Technology</div>
+        </div>
+        <div class="experience-date">2013.09 - 2017.06</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+# 📬 Contact
+
+<div class="contact-wrap">
+<div class="contact-grid">
+  <div>
+    <p class="contact-intro">If you are interested in academic collaboration or technical discussion on efficient LLM inference, the best way to reach me is by email.</p>
+    <ul class="contact-links">
+      <li><i class="fas fa-fw fa-envelope" aria-hidden="true"></i><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
+      <li><i class="fas fa-fw fa-graduation-cap" aria-hidden="true"></i><a href="{{ site.author.googlescholar }}">Google Scholar</a></li>
+    </ul>
+  </div>
+  <div class="contact-card">
+    <div class="contact-card-title">Collaboration Interests</div>
+    <p>Open to research collaborations on efficient large-model inference, especially:</p>
+    <ul>
+      <li>Low-bit quantization and model compression</li>
+      <li>Speculative decoding for long-context and agentic serving</li>
+      <li>Sparse attention and software–hardware co-design</li>
+    </ul>
+  </div>
+</div>
+</div>
