@@ -289,7 +289,7 @@ My academic work spans AAAI, ICLR, DAC, and IEEE TCSVT, with a focus on practica
 
 <div class="news-scroll" markdown="1">
 
-- <span class="news-date">[26/12]</span> [**GroupIndex**](https://openreview.net/forum?id=xXjBJrb3pJ), learned Cross-Query Indexing for DSA, is accepted by <span class="venue">ICLR 2027</span>.
+- <span class="news-date">[26/12]</span> [**GroupIndex**](https://openreview.net/forum?id=xXjBJrb3pJ), a learned surrogate indexer for million-token DSA prefill, is accepted by <span class="venue">ICLR 2027</span>.
 - <span class="news-date">[26/12]</span> [**D-cut**](https://arxiv.org/abs/2607.14647), adaptive verification depth pruning for batched speculative decoding, is accepted by <span class="venue">ICLR 2027</span>.
 - <span class="news-date">[26/11]</span> [**PIVOT**](https://arxiv.org/abs/2607.24593), training-free Query-Group Indexing for DSA, is accepted by <span class="venue">AAAI 2027</span>.
 - <span class="news-date">[26/11]</span> We designed and open-sourced [**DFly2**](https://arxiv.org/abs/2611.34776), <span class="text-accent"><a href="https://huggingface.co/tencent/Hy4">Hy4</a>’s built-in drafter</span> — up to **4.2×** faster in agentic, long-context serving.
