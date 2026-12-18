@@ -135,18 +135,45 @@ redirect_from:
   padding:6px;
   box-sizing:border-box;
 }
+.page__content .paper-box-image > div{
+  position:relative;
+  width:100%;
+  max-width:400px;
+}
+.page__content .paper-box-image .image-popup{
+  display:block;
+  border-radius:10px;
+  cursor:zoom-in;
+}
+.page__content .paper-box-image .image-popup img{
+  display:block;
+  padding:0;
+  border:1px solid #e5e5e5;
+  border-radius:inherit;
+  box-shadow:none;
+}
+.page__content .paper-box-image .image-popup:hover img{ border-color:#a3a3a3; }
+.page__content .paper-box-image .image-popup:focus-visible{
+  outline:2px solid #555;
+  outline-offset:3px;
+}
 .page__content .pub-note{ margin:0; color:#64748b; }
 .page__content .paper-box{ padding:1.5em 0; }
 .page__content .paper-box .badge{
-  position:static;
-  display:inline-block;
-  margin:0 0 0.45em;
+  position:absolute;
+  top:0;
+  left:0.65rem;
+  transform:translateY(-25%);
+  z-index:1;
+  pointer-events:none;
+  margin:0;
   padding:0.1em 0.6em;
   border-radius:4px;
   font-size:0.72rem;
   line-height:1.5;
+  white-space:nowrap;
 }
-@media (min-width:500px){
+@media (min-width:48em){
   .page__content .paper-box .paper-box-image{ max-width:30%; }
   .page__content .paper-box .paper-box-text{ max-width:70%; }
 }
@@ -308,7 +335,13 @@ My academic work spans AAAI, ICLR, DAC, and IEEE TCSVT, with a focus on practica
 The full list is available on my [Google Scholar]({{ site.author.googlescholar }}).
 {: .pub-note}
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='images/dfly2.svg' alt="DFly2 overview" width="100%"></div></div>
+<div class='paper-box'>
+<div class='paper-box-image'><div>
+  <div class="badge">arXiv 2026</div>
+  <a class="image-popup" href="images/dfly2.svg" title="DFly2: KV and index sharing">
+    <img src="images/teasers/dfly2.svg" alt="View full DFly2 figure: the drafter shares the target’s KV cache and indices" width="100%">
+  </a>
+</div></div>
 <div class='paper-box-text' markdown="1">
 
 [DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity](https://arxiv.org/abs/2611.34776)
@@ -321,7 +354,13 @@ The full list is available on my [Google Scholar]({{ site.author.googlescholar }
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027</div><img src='images/groupindex.png' alt="GroupIndex overview" width="100%"></div></div>
+<div class='paper-box'>
+<div class='paper-box-image'><div>
+  <div class="badge">ICLR 2027</div>
+  <a class="image-popup" href="images/groupindex.png" title="GroupIndex: Learned cross-query indexing">
+    <img src="images/teasers/groupindex.svg" alt="View full GroupIndex figure: a learned indexer shortlists candidate keys" width="100%">
+  </a>
+</div></div>
 <div class='paper-box-text' markdown="1">
 
 [GroupIndex: Accelerating Sparse Attention via Learned Cross-Query Indexing](https://openreview.net/forum?id=xXjBJrb3pJ)
@@ -332,7 +371,13 @@ The full list is available on my [Google Scholar]({{ site.author.googlescholar }
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">AAAI 2027</div><img src='images/pivot.png' alt="PIVOT overview" width="100%"></div></div>
+<div class='paper-box'>
+<div class='paper-box-image'><div>
+  <div class="badge">AAAI 2027</div>
+  <a class="image-popup" href="images/pivot.png" title="PIVOT: One shared prefix scan">
+    <img src="images/teasers/pivot.svg" alt="View full PIVOT figure: nearby queries share one prefix scan" width="100%">
+  </a>
+</div></div>
 <div class='paper-box-text' markdown="1">
 
 [PIVOT: Efficient Query-Group Indexing for Token-Level Sparse Attention](https://arxiv.org/abs/2607.24593)
@@ -343,7 +388,13 @@ The full list is available on my [Google Scholar]({{ site.author.googlescholar }
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='images/dquant.png' alt="D-Quant overview" width="100%"></div></div>
+<div class='paper-box'>
+<div class='paper-box-image'><div>
+  <div class="badge">arXiv 2026</div>
+  <a class="image-popup" href="images/dquant.png" title="D-Quant: Driftable entropy coding for KV cache quantization">
+    <img src="images/teasers/dquant.svg" alt="View full D-Quant figure: drift adjusts symbol assignments to fit a fixed bit budget per token" width="100%">
+  </a>
+</div></div>
 <div class='paper-box-text' markdown="1">
 
 [D-Quant: Driftable Entropy Coding for KV Cache Quantization](https://arxiv.org/abs/2609.19880)
@@ -354,7 +405,13 @@ Yi Su, **Hong Liu**, Guanghua Yu, Jianchen Zhu
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='images/focus.png' alt="FOCUS overview" width="100%"></div></div>
+<div class='paper-box'>
+<div class='paper-box-image'><div>
+  <div class="badge">arXiv 2026</div>
+  <a class="image-popup" href="images/focus.png" title="FOCUS: Coupled-relaxation and dual-granularity scaling">
+    <img src="images/teasers/focus.svg" alt="View full FOCUS figure: four learned sub-block scales for quantization, one stored scale per MXFP4 block" width="100%">
+  </a>
+</div></div>
 <div class='paper-box-text' markdown="1">
 
 [FOCUS: FP4 Optimization via Coupled-Relaxation and Dual-Granularity Scaling](https://arxiv.org/abs/2608.01847)
@@ -367,7 +424,13 @@ Xianglong Yan, **Hong Liu**<sup>*</sup>, Chengzhu Bao, Tianao Zhang, Guanghua Yu
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='images/angelspec.png' alt="AngelSpec DFly overview" width="100%"></div></div>
+<div class='paper-box'>
+<div class='paper-box-image'><div>
+  <div class="badge">arXiv 2026</div>
+  <a class="image-popup" href="images/angelspec.png" title="AngelSpec: DFly drafter architecture">
+    <img src="images/teasers/angelspec.svg" alt="AngelSpec trains autoregressive MTP and block-parallel DFly drafters. View the full DFly architecture." width="100%">
+  </a>
+</div></div>
 <div class='paper-box-text' markdown="1">
 
 [AngelSpec: Towards Real-World High Performance Inference with Speculative Decoding](https://arxiv.org/abs/2607.25852)
@@ -380,7 +443,13 @@ Xianglong Yan, **Hong Liu**<sup>*</sup>, Chengzhu Bao, Tianao Zhang, Guanghua Yu
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Preprint 2026</div><img src='images/samap.png' alt="SA-MAP overview" width="100%"></div></div>
+<div class='paper-box'>
+<div class='paper-box-image'><div>
+  <div class="badge">Preprint 2026</div>
+  <a class="image-popup" href="images/samap.png" title="SA-MAP: Attention-guided speech token merging and pruning">
+    <img src="images/teasers/samap.svg" alt="View full SA-MAP figure: merge similar neighboring speech tokens, then prune redundant tokens to preserve diversity" width="100%">
+  </a>
+</div></div>
 <div class='paper-box-text' markdown="1">
 
 [SA-MAP: Similarity-Attention Boosted Token Compression via Merging-and-Pruning for Efficient Speech LLMs](https://doi.org/10.20944/preprints202606.0741.v1)
@@ -393,7 +462,13 @@ Xianglong Yan, **Hong Liu**<sup>*</sup>, Chengzhu Bao, Tianao Zhang, Guanghua Yu
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2026</div><img src='images/ertacache.png' alt="ERTACache framework" width="100%"></div></div>
+<div class='paper-box'>
+<div class='paper-box-image'><div>
+  <div class="badge">ICLR 2026</div>
+  <a class="image-popup" href="images/ertacache.png" title="ERTACache: Residual correction and timestep adjustment">
+    <img src="images/teasers/ertacache.svg" alt="View full ERTACache figure: residual correction and timestep adjustment reduce drift during diffusion sampling" width="100%">
+  </a>
+</div></div>
 <div class='paper-box-text' markdown="1">
 
 [ERTACache: Error Rectification and Timesteps Adjustment for Efficient Diffusion](https://arxiv.org/abs/2508.21091)

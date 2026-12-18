@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 320 180" role="img" aria-labelledby="title desc">
+  <title id="title">D-Quant: fixed-size entropy coding</title>
+  <desc id="desc">Block widths represent symbol coding costs for one token. The top row exceeds the dashed bit budget. Drift replaces the long orange block with a shorter blue one so all symbols fit.</desc>
+  <defs>
+    <rect id="short" width="20" height="26" rx="4"/>
+    <rect id="medium" width="30" height="26" rx="4"/>
+    <g id="prefix">
+      <use href="#short"/><use href="#medium" x="25"/><use href="#short" x="60"/>
+    </g>
+    <g id="suffix">
+      <use href="#short"/><use href="#medium" x="25"/>
+      <rect x="60" width="45" height="26" rx="4"/>
+    </g>
+  </defs>
+  <rect width="320" height="180" fill="#fff"/>
+  <g font-family="Trebuchet MS, Helvetica, sans-serif" font-weight="bold" text-anchor="middle">
+    <text x="160" y="36" font-size="18" fill="#454545">Fixed-size entropy coding</text>
+    <text x="175" y="112" font-size="16" fill="#427AB2">Drift</text>
+    <text x="279" y="112" font-size="14" fill="#A94449">Budget</text>
+  </g>
+  <path d="M249.5 49V163" stroke="#FF9896" stroke-width="2" stroke-dasharray="4 4"/>
+  <g fill="#427AB2" fill-opacity=".11" stroke="#427AB2" stroke-opacity=".4">
+    <use href="#prefix" x="22" y="57"/>
+    <use href="#suffix" x="192" y="57"/>
+    <use href="#prefix" x="22" y="130"/>
+    <use href="#suffix" x="142" y="130"/>
+  </g>
+  <rect x="107" y="57" width="80" height="26" rx="4" fill="#F09148"/>
+  <path d="M147 90C147 106 122 104 122 122 M115 115L122 122 129 115" fill="none" stroke="#427AB2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#medium" x="107" y="130" fill="#427AB2"/>
+</svg>

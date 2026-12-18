@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 320 180" role="img" aria-labelledby="title desc">
+  <title id="title">ERTACache: diffusion cache correction</title>
+  <desc id="desc">Two illustrative denoising trajectories start at the same point. The dashed path uses cached residuals directly. At the two marked reuse steps, ERTACache corrects the residual and shortens the integration interval, shifting the sample positions on the solid path.</desc>
+  <defs>
+    <circle id="step" r="5.5"/>
+    <path id="correction" d="M0 0V26 M-5 21L0 26 5 21"/>
+  </defs>
+  <rect width="320" height="180" fill="#fff"/>
+  <g font-family="Trebuchet MS, Helvetica, sans-serif" font-weight="bold" font-size="15">
+    <text x="160" y="36" text-anchor="middle" font-size="18" fill="#454545">Diffusion cache correction</text>
+    <text x="294" y="63" text-anchor="end" fill="#A85120">Naive reuse</text>
+    <text x="294" y="157" text-anchor="end" fill="#427AB2">ERTACache</text>
+  </g>
+  <g fill="#fff" stroke="#F09148" stroke-width="2.6">
+    <path d="M28 121C54 121 61 66 94 66S132 72 160 79S201 93 226 93S269 89 292 79" fill="none" stroke-dasharray="6 5" stroke-linecap="round"/>
+    <use href="#step" x="94" y="66"/><use href="#step" x="160" y="79"/>
+    <use href="#step" x="226" y="93"/><use href="#step" x="292" y="79"/>
+  </g>
+  <g fill="none" stroke="#DF7472" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#correction" transform="translate(89 76) rotate(27)"/>
+    <use href="#correction" transform="translate(219 104) rotate(32)"/>
+  </g>
+  <g fill="#427AB2">
+    <path d="M28 121C45 121 53 109 72 109C100 109 116 122 147 129S180 138 198 138C232 138 264 119 292 119" fill="none" stroke="#427AB2" stroke-width="2.8"/>
+    <use href="#step" x="28" y="121"/><use href="#step" x="72" y="109"/>
+    <use href="#step" x="147" y="129"/><use href="#step" x="198" y="138"/>
+    <use href="#step" x="292" y="119"/>
+  </g>
+</svg>

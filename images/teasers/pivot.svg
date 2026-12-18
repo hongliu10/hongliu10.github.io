@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 320 180" role="img" aria-labelledby="title desc">
+  <title id="title">PIVOT: one shared scan</title>
+  <desc id="desc">Nearby queries are pooled into one proxy query that scans the prefix once for the whole group.</desc>
+  <defs>
+    <rect id="key" width="15" height="32" rx="4"/>
+  </defs>
+  <rect width="320" height="180" fill="#fff"/>
+  <text x="160" y="36" text-anchor="middle" font-family="Trebuchet MS, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#454545">One shared scan</text>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+    <path d="M36 65C72 65 68 107 104 107
+             M36 93C72 93 68 107 104 107
+             M36 121C72 121 68 107 104 107
+             M36 149C72 149 68 107 104 107" stroke="#C59D94"/>
+    <path d="M104 107H156 M149 100L156 107 149 114
+             M174 76H292 M285 69L292 76 285 83" stroke="#427AB2"/>
+  </g>
+  <g fill="#FF9896">
+    <circle cx="36" cy="65" r="8.5"/><circle cx="36" cy="93" r="8.5"/>
+    <circle cx="36" cy="121" r="8.5"/><circle cx="36" cy="149" r="8.5"/>
+  </g>
+  <circle cx="104" cy="107" r="12" fill="#F09148"/>
+  <circle cx="104" cy="107" r="18" fill="none" stroke="#F09148" stroke-width="1.6"/>
+  <g transform="translate(173 91)" fill="#DBDB8D" stroke="#A2A248">
+    <use href="#key"/><use href="#key" x="21"/><use href="#key" x="42"/>
+    <use href="#key" x="63"/><use href="#key" x="84"/><use href="#key" x="105"/>
+  </g>
+</svg>

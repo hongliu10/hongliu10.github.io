@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 320 180" role="img" aria-labelledby="title desc">
+  <title id="title">DFly2: KV and index sharing</title>
+  <desc id="desc">The target passes its selected indices to the drafter. Both read the highlighted positions in the same KV cache.</desc>
+  <defs>
+    <rect id="slot" width="15" height="27" rx="4"/>
+  </defs>
+  <rect width="320" height="180" fill="#fff"/>
+  <g font-family="Trebuchet MS, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" fill="#383433">
+    <text x="160" y="36" font-size="18" fill="#454545">KV &amp; index sharing</text>
+    <rect x="32" y="55" width="88" height="36" rx="9" fill="#427AB2"/>
+    <rect x="200" y="55" width="88" height="36" rx="9" fill="#DBDB8D"/>
+    <text x="76" y="78" font-size="16" fill="#fff">Target</text>
+    <text x="160" y="70" font-size="15" fill="#427AB2">Indices</text>
+    <text x="244" y="78" font-size="16">Drafter</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+    <path d="M131 82H189 M184 77L189 82 184 87" stroke="#427AB2"/>
+    <path d="M76 129V99 M244 129V99 M76 114H244 M139 129V114 M181 129V114
+             M70 105L76 99 82 105 M238 105L244 99 250 105" stroke="#C59D94"/>
+  </g>
+  <g transform="translate(26.5 129)">
+    <g fill="#AFC7E8" fill-opacity=".2" stroke="#AFC7E8">
+      <use href="#slot"/><use href="#slot" x="21"/><use href="#slot" x="63"/>
+      <use href="#slot" x="84"/><use href="#slot" x="126"/><use href="#slot" x="168"/>
+      <use href="#slot" x="189"/><use href="#slot" x="231"/><use href="#slot" x="252"/>
+    </g>
+    <g fill="#F09148" stroke="#D87931">
+      <use href="#slot" x="42"/><use href="#slot" x="105"/>
+      <use href="#slot" x="147"/><use href="#slot" x="210"/>
+    </g>
+  </g>
+</svg>
