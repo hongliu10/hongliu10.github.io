@@ -114,7 +114,10 @@ redirect_from:
   color:rgba(100,116,139,.6);
   margin-right:0.15em;
 }
-.page__content .news-scroll .venue{ color:#c01818; font-weight:700; white-space:nowrap; }
+.page__content .news-scroll .venue,
+.page__content .text-accent{ color:#c01818; font-weight:700; }
+.page__content .news-scroll .venue{ white-space:nowrap; }
+.page__content .text-accent a{ color:inherit; }
 
 .page__content .ri-grid + p > strong,
 .page__content .ri-grid + p + p > strong{ color:#334155; }
@@ -286,11 +289,12 @@ My academic work spans AAAI, ICLR, DAC, and IEEE TCSVT, with a focus on practica
 
 <div class="news-scroll" markdown="1">
 
+- <span class="news-date">[26/12]</span> [**GroupIndex**](https://openreview.net/forum?id=xXjBJrb3pJ), learned Cross-Query Indexing for DSA, is accepted by <span class="venue">ICLR 2027</span>.
+- <span class="news-date">[26/12]</span> [**D-cut**](https://arxiv.org/abs/2607.14647), adaptive verification depth pruning for batched speculative decoding, is accepted by <span class="venue">ICLR 2027</span>.
 - <span class="news-date">[26/11]</span> [**PIVOT**](https://arxiv.org/abs/2607.24593), training-free Query-Group Indexing for DSA, is accepted by <span class="venue">AAAI 2027</span>.
-- <span class="news-date">[26/11]</span> We designed and open-sourced [**DFly2**](https://arxiv.org/abs/2611.34776), [**Hy4**](https://huggingface.co/tencent/Hy4)'s built-in drafter — up to **4.2×** faster in agentic, long-context serving.
+- <span class="news-date">[26/11]</span> We designed and open-sourced [**DFly2**](https://arxiv.org/abs/2611.34776), <span class="text-accent"><a href="https://huggingface.co/tencent/Hy4">Hy4</a>’s built-in drafter</span> — up to **4.2×** faster in agentic, long-context serving.
 - <span class="news-date">[26/08]</span> [**FOCUS**](https://arxiv.org/abs/2608.01847), a lightweight scale-learning method for MXFP4 and NVFP4 quantization, is released.
 - <span class="news-date">[26/07]</span> We open-sourced [**AngelSpec**](https://github.com/Tencent/AngelSpec) ([paper](https://arxiv.org/abs/2607.25852)), a production-grade drafter training framework, and released **Hy3**'s [**MTP**](https://huggingface.co/tencent/Hy3) and [**DFly**](https://huggingface.co/AngelSlim/Hy3-DFly-Block8) drafters.
-- <span class="news-date">[26/07]</span> [**D-cut**](https://arxiv.org/abs/2607.14647), adaptive verification depth pruning for batched speculative decoding, is released.
 - <span class="news-date">[26/07]</span> [**CoSA**](https://arxiv.org/abs/2607.25291), proxy-kernel co-designed sparse attention, is released — up to **2.53×** faster prefill at 128K.
 - <span class="news-date">[26/07]</span> We supported DFlash for [**HunyuanOCR-1.5**](https://arxiv.org/abs/2607.04884) — up to **2.14×** faster OCR decoding in vLLM.
 - <span class="news-date">[26/06]</span> [**IDPruner**](https://arxiv.org/abs/2602.13315) and [**SA-MAP**](https://doi.org/10.20944/preprints202606.0741.v1), token compression for vision and speech LLMs, are released.
@@ -317,6 +321,17 @@ The full list is available on my [Google Scholar]({{ site.author.googlescholar }
 </div>
 </div>
 
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027</div><img src='images/groupindex.png' alt="GroupIndex overview" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[GroupIndex: Accelerating Sparse Attention via Learned Cross-Query Indexing](https://openreview.net/forum?id=xXjBJrb3pJ)
+
+**Hong Liu**, Junhan Shi, Lin Niu, Yi Su, Yuan Cheng, Guanghua Yu, Jianchen Zhu
+
+- **TL;DR**: A learned surrogate indexer lets each query group share one DSA prefix scan, matching the dense indexer's accuracy up to 512K, and at 1M tokens it speeds up the indexer up to 15.7× and end-to-end prefill up to 1.92×.
+</div>
+</div>
+
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">AAAI 2027</div><img src='images/pivot.png' alt="PIVOT overview" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
@@ -325,6 +340,17 @@ The full list is available on my [Google Scholar]({{ site.author.googlescholar }
 **Hong Liu**, Yuan Cheng, Lin Niu, Yi Su, Yufei Xue, Anmin Liu, Guanghua Yu, Jianchen Zhu
 
 - **TL;DR**: A training-free, drop-in DSA indexer that shares one prefix scan across nearby queries, speeding up indexing by up to 4× and end-to-end inference by up to 1.6×.
+</div>
+</div>
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='images/dquant.png' alt="D-Quant overview" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[D-Quant: Driftable Entropy Coding for KV Cache Quantization](https://arxiv.org/abs/2609.19880)
+
+Yi Su, **Hong Liu**, Guanghua Yu, Jianchen Zhu
+
+- **TL;DR**: Entropy-codes the KV cache, with a drift mechanism that packs each token into a fixed-size bitstream for parallel dequantization, keeping near-BF16 accuracy at 2.26 bits per element with up to 7× less KV memory and 3.5× higher throughput.
 </div>
 </div>
 
@@ -394,9 +420,9 @@ Xurui Peng, Chenqian Yan, **Hong Liu**<sup>*</sup>, Rui Ma, Fangmin Chen, Xing W
         <div class="experience-date">2025.10 - Present</div>
       </div>
       <ul>
-        <li><em>Speculative decoding.</em> Designed <a href="https://arxiv.org/abs/2611.34776"><strong>DFly2</strong></a>, Hy4’s built-in drafter, and <a href="https://github.com/Tencent/AngelSpec"><strong>AngelSpec</strong></a>, a production-grade, large-scale training framework.</li>
+        <li><em>Speculative decoding.</em> Designed <a href="https://arxiv.org/abs/2611.34776"><strong>DFly2</strong></a>, <span class="text-accent">Hy4’s built-in drafter</span>, and <a href="https://github.com/Tencent/AngelSpec"><strong>AngelSpec</strong></a>, a production-grade, large-scale training framework.</li>
         <li><em>Quantization.</em> Built PTQ and a lightweight QAT framework for weights, activations, and KV cache, and proposed <a href="https://arxiv.org/abs/2608.01847"><strong>FOCUS</strong></a> for FP4.</li>
-        <li><em>Sparse attention.</em> Accelerated DSA-style sparse LLMs for long-context inference, including <a href="https://arxiv.org/abs/2607.24593"><strong>PIVOT</strong></a>.</li>
+        <li><em>Sparse attention.</em> Accelerated DSA-style sparse LLMs for long-context inference, including <a href="https://arxiv.org/abs/2607.24593"><strong>PIVOT</strong></a> and <a href="https://openreview.net/forum?id=xXjBJrb3pJ"><strong>GroupIndex</strong></a>.</li>
         <li><em>Delivery.</em> Shipped compression and acceleration for text, vision-language, and speech models, open-sourced in <a href="https://github.com/Tencent/AngelSlim"><strong>AngelSlim</strong></a>.</li>
       </ul>
     </div>
