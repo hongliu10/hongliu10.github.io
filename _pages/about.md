@@ -158,7 +158,7 @@ redirect_from:
   outline-offset:3px;
 }
 .page__content .pub-note{ margin:0; color:#64748b; }
-.page__content .paper-box{ padding:1.5em 0; }
+.page__content .paper-box{ padding:1.5em 0; scroll-margin-top:4rem; }
 .page__content .paper-box .badge{
   position:absolute;
   top:0;
@@ -478,6 +478,42 @@ Xurui Peng, Chenqian Yan, **Hong Liu**<sup>*</sup>, Rui Ma, Fangmin Chen, Xing W
 **Role**: co-first author · <sup>*</sup> equal contribution
 
 - **TL;DR**: Decomposes diffusion caching error into feature-shift and step-amplification components and rectifies both, reaching up to 2× speedup with preserved or improved visual quality, including on Wan2.1 video generation.
+</div>
+</div>
+
+<div class='paper-box' id='abq-llm'>
+<div class='paper-box-image'><div>
+  <div class="badge">AAAI 2025</div>
+  <a class="image-popup" href="images/teasers/abq-llm.svg" title="ABQ-LLM: Bit-plane multiplication for W2A8">
+    <img src="images/teasers/abq-llm.svg" alt="ABQ-LLM combines 16 binary matrix products for 2-bit weights and 8-bit activations" width="100%">
+  </a>
+</div></div>
+<div class='paper-box-text' markdown="1">
+
+[ABQ-LLM: Arbitrary-Bit Quantized Inference Acceleration for Large Language Models](https://doi.org/10.1609/aaai.v39i21.34385)
+
+Chao Zeng, Songwei Liu, Yusheng Xie, **Hong Liu**, Xiaojian Wang, Miao Wei, Shu Yang, Fangmin Chen, Xing Mei
+
+[**Code**](https://github.com/bytedance/ABQ-LLM)
+
+- **TL;DR**: ABQ-LLM decomposes arbitrary-bit matrix multiplications into binary products on GPU Tensor Cores, achieving a 1.6× end-to-end inference speedup over INT8 SmoothQuant on an NVIDIA A800.
+</div>
+</div>
+
+<div class='paper-box' id='l-mpc'>
+<div class='paper-box-image'><div>
+  <div class="badge">DAC 2019</div>
+  <a class="image-popup" href="images/teasers/l-mpc.svg" title="L-MPC: Multi-level prediction and correction">
+    <img src="images/teasers/l-mpc.svg" alt="L-MPC selectively refines convolution outputs at higher precision" width="100%">
+  </a>
+</div></div>
+<div class='paper-box-text' markdown="1">
+
+[L-MPC: A LUT based Multi-Level Prediction-Correction Architecture for Accelerating Binary-Weight Hourglass Network](https://doi.org/10.1145/3316781.3317854)
+
+**Hong Liu**, Leibo Liu, Wenping Zhu, Qiang Li, Huiyu Mo, Shaojun Wei
+
+- **TL;DR**: L-MPC combines table lookups with adaptive-precision convolution to eliminate 77.4% of operations in a binary-weight hourglass network, speeding up landmark detection by 2.3×.
 </div>
 </div>
 
