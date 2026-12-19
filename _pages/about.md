@@ -78,19 +78,15 @@ redirect_from:
 .hero-bio p:last-child{ margin-bottom:0; }
 .hero-bio p > strong{ color:#334155; }
 .page__content{ padding-bottom:4rem; }
-.page__content h1{ margin-top:2.8em; }
+.page__content h1{
+  margin-top:2.8em;
+  scroll-margin-top:2rem;
+  font-size:1.6em;
+  color:#000;
+}
 @media (max-width:37.5em){
   .page__content h1{ margin-top:2.2em; }
 }
-.page__content h1[id="research-interests"]{
-  font-size:1.15em;
-  margin:2.2em 0 0.9em;
-  padding-bottom:0;
-  border-bottom:0;
-}
-.page__content .ri-grid + p{ margin-top:1.6em; }
-.page__content .ri-grid + p,
-.page__content .ri-grid + p + p{ color:#64748b; }
 .page__content .news-scroll{
   max-height:16.5em;
   overflow-y:auto;
@@ -108,19 +104,17 @@ redirect_from:
 }
 .page__content .news-scroll li > strong{ color:rgba(15,23,42,.8); }
 .news-date{
+  margin-inline-end:0.5rem;
   font-family:Menlo,Consolas,monospace;
-  font-size:0.85em;
+  font-size:0.9em;
   letter-spacing:0.02em;
-  color:rgba(100,116,139,.6);
-  margin-right:0.15em;
+  color:#64748b;
+  white-space:nowrap;
 }
 .page__content .news-scroll .venue,
 .page__content .text-accent{ color:#c01818; font-weight:700; }
 .page__content .news-scroll .venue{ white-space:nowrap; }
 .page__content .text-accent a{ color:inherit; }
-
-.page__content .ri-grid + p > strong,
-.page__content .ri-grid + p + p > strong{ color:#334155; }
 
 .page__content .paper-box-text p,
 .page__content .paper-box-text li{ color:#64748b; }
@@ -182,6 +176,7 @@ redirect_from:
 .page__content .experience-card{
   display:flex;
   gap:1rem;
+  scroll-margin-top:4rem;
   padding:1rem;
   border:1px solid #e5eaf0;
   border-left:4px solid #d9e5f4;
@@ -192,6 +187,8 @@ redirect_from:
 .page__content .experience-card.edu-card{ align-items:center; padding:0.8rem 1rem; }
 .page__content .edu-card .company-logo{ width:64px; height:64px; padding:0.45rem; border-radius:12px; }
 .page__content .edu-card .company-logo img{ max-width:52px; max-height:52px; }
+.page__content .edu-card .experience-role{ display:flex; flex-wrap:wrap; column-gap:0.9em; }
+.page__content .edu-card .experience-role strong{ color:#334155; white-space:nowrap; }
 .page__content .experience-card.highlight{
   border-left-color:#4a6fa5;
   background:linear-gradient(90deg,#f7fbff 0%,#fff 38%);
@@ -279,58 +276,57 @@ redirect_from:
 
 <span class='anchor' id='about-me'></span>
 
-<p class="hero-eyebrow">LLM Inference Optimization Expert · Tencent Hy</p>
+<p class="hero-eyebrow">LLM Inference Optimization Expert · Tencent Hy AI Infra</p>
 
-<p class="hero-hook">I optimize large models for faster inference at production scale.</p>
+<p class="hero-hook">I design algorithms and systems for efficient AI, from on-device deployment to large-scale LLM serving.</p>
 
 <hr class="hero-rule">
 
 <div class="hero-bio" markdown="1">
 
-Hi, I am **Hong Liu**. I am an **LLM Inference Optimization Expert** in the **Hy AI Infra** Department at [**Tencent**](https://www.tencent.com/en-us/), working on model compression and inference acceleration. Previously, I worked on LLM/AIGC acceleration across cloud and on-device platforms at **ByteDance**. I received my bachelor's degree from UESTC and my master's from Tsinghua University.
+Hi, I’m **Hong Liu**. At [**Tencent**](https://www.tencent.com/en-us/), I work on model compression, speculative decoding, and hardware–software co-optimization to reduce inference latency and serving costs across the **Hy3 and Hy4** series.
 
-My work focuses on efficient deployment of large models, especially through **low-bit quantization, speculative decoding, and sparse attention**. I am a core contributor to [AngelSlim](https://github.com/Tencent/AngelSlim), an open-source model compression toolkit, and [AngelSpec](https://github.com/Tencent/AngelSpec), a production-grade, large-scale training framework for speculative decoding.
+I designed [**DFly2**](https://arxiv.org/abs/2611.34776), Hy4’s built-in drafter, and built [**AngelSpec**](https://github.com/Tencent/AngelSpec), the open-source framework used to train it. I’m also a core contributor to [**AngelSlim**](https://github.com/Tencent/AngelSlim), an open-source model compression toolkit.
+
+Previously, I optimized LLM and AIGC inference across mobile and cloud platforms at **ByteDance**. At **Huawei**, I focused on CPU energy efficiency and on-device AI. I earned my master’s degree at **Tsinghua University**, where I designed low-power AI accelerators.
 </div>
-# Research Interests
+
+# Research Directions
 
 <div class="ri-grid">
   <div class="ri-item">
     <p class="ri-title">Model Compression</p>
-    <p class="ri-desc"><strong>Low-bit PTQ, QAT, and distillation</strong> for LLMs and VLMs, covering weights, activations, KV cache, and attention. Token sparsity and pruning for MLLMs. Quantization, cache optimization, and sparse attention for AIGC models.</p>
+    <p class="ri-desc"><strong>Low-bit PTQ and QAT</strong> for LLMs, VLMs, and AIGC models, covering weights, activations, KV cache, and attention. Distillation, sparsity, token compression, and diffusion cache optimization for efficient inference across edge and cloud platforms.</p>
   </div>
   <div class="ri-item">
     <p class="ri-title">Speculative Decoding</p>
-    <p class="ri-desc">Drafter <strong>architecture design and optimization</strong>, from multi-token prediction (MTP) to Block Parallel Speculative Decoding, targeting long-context serving and high-concurrency workloads. Drafter <strong>training</strong>, with production-grade frameworks that scale to large models and long contexts.</p>
+    <p class="ri-desc"><strong>Drafter architecture design and optimization</strong> for long-context and high-concurrency serving, spanning multi-token prediction (MTP) and block-parallel speculative decoding. <strong>Scalable drafter training</strong> with production-grade frameworks for large models and long sequences.</p>
   </div>
   <div class="ri-item">
     <p class="ri-title">Efficient Architectures</p>
-    <p class="ri-desc"><strong>Sparse attention and kernel co-design</strong> for long-context inference. Lightweight model design, training, and optimization for both cloud serving and on-device deployment.</p>
+    <p class="ri-desc"><strong>Sparse attention and kernel co-design</strong> for long-context inference. <strong>Lightweight model design and training</strong> for deployment across heterogeneous edge and cloud platforms.</p>
   </div>
 </div>
 
-At Tencent, I work on model compression, speculative decoding, and software-hardware co-optimization for the **Hy** model family — **Hy3**, **Hy4**, and **Hy4 flash** — cutting serving cost and latency in production. I designed [**DFly2**](https://arxiv.org/abs/2611.34776), the built-in drafter in the Hy4 series, and built [**AngelSpec**](https://github.com/Tencent/AngelSpec), the large-scale training framework behind it.
-
-My academic work spans AAAI, ICLR, DAC, and IEEE TCSVT, with a focus on practical efficiency methods that transfer from papers to production systems.
-
-# 🔥 News
+# News
 
 <div class="news-scroll" markdown="1">
 
-- <span class="news-date">[26/12]</span> [**GroupIndex**](https://openreview.net/forum?id=xXjBJrb3pJ), a learned surrogate indexer for million-token DSA prefill, is accepted by <span class="venue">ICLR 2027</span>.
-- <span class="news-date">[26/12]</span> [**D-cut**](https://arxiv.org/abs/2607.14647), adaptive verification depth pruning for batched speculative decoding, is accepted by <span class="venue">ICLR 2027</span>.
-- <span class="news-date">[26/11]</span> [**PIVOT**](https://arxiv.org/abs/2607.24593), training-free Query-Group Indexing for DSA, is accepted by <span class="venue">AAAI 2027</span>.
-- <span class="news-date">[26/11]</span> We designed and open-sourced [**DFly2**](https://arxiv.org/abs/2611.34776), <span class="text-accent"><a href="https://huggingface.co/tencent/Hy4">Hy4</a>’s built-in drafter</span> — up to **4.2×** faster in agentic, long-context serving.
-- <span class="news-date">[26/08]</span> [**FOCUS**](https://arxiv.org/abs/2608.01847), a lightweight scale-learning method for MXFP4 and NVFP4 quantization, is released.
-- <span class="news-date">[26/07]</span> We open-sourced [**AngelSpec**](https://github.com/Tencent/AngelSpec) ([paper](https://arxiv.org/abs/2607.25852)), a production-grade drafter training framework, and released **Hy3**'s [**MTP**](https://huggingface.co/tencent/Hy3) and [**DFly**](https://huggingface.co/AngelSlim/Hy3-DFly-Block8) drafters.
-- <span class="news-date">[26/07]</span> [**CoSA**](https://arxiv.org/abs/2607.25291), proxy-kernel co-designed sparse attention, is released — up to **2.53×** faster prefill at 128K.
-- <span class="news-date">[26/07]</span> We supported DFlash for [**HunyuanOCR-1.5**](https://arxiv.org/abs/2607.04884) — up to **2.14×** faster OCR decoding in vLLM.
-- <span class="news-date">[26/06]</span> [**IDPruner**](https://arxiv.org/abs/2602.13315) and [**SA-MAP**](https://doi.org/10.20944/preprints202606.0741.v1), token compression for vision and speech LLMs, are released.
-- <span class="news-date">[26/05]</span> We supported 2-bit QAT with distillation for the [**Hy-MT2**](https://arxiv.org/abs/2605.22064) translation models.
-- <span class="news-date">[25/08]</span> [**ERTACache**](https://arxiv.org/abs/2508.21091), a cache-reuse method for diffusion inference, is accepted by <span class="venue">ICLR 2026</span>.
+- <time class="news-date" datetime="2026-12">Dec 2026:</time> [**GroupIndex**](https://openreview.net/forum?id=xXjBJrb3pJ), a learned surrogate indexer for million-token DSA prefill, is accepted by <span class="venue">ICLR 2027</span>.
+- <time class="news-date" datetime="2026-12">Dec 2026:</time> [**D-cut**](https://arxiv.org/abs/2607.14647), adaptive verification depth pruning for batched speculative decoding, is accepted by <span class="venue">ICLR 2027</span>.
+- <time class="news-date" datetime="2026-11">Nov 2026:</time> [**PIVOT**](https://arxiv.org/abs/2607.24593), training-free Query-Group Indexing for DSA, is accepted by <span class="venue">AAAI 2027</span>.
+- <time class="news-date" datetime="2026-11">Nov 2026:</time> We designed and open-sourced [**DFly2**](https://arxiv.org/abs/2611.34776), <span class="text-accent"><a href="https://huggingface.co/tencent/Hy4">Hy4</a>’s built-in drafter</span> — up to **4.2×** faster in agentic, long-context serving.
+- <time class="news-date" datetime="2026-08">Aug 2026:</time> [**FOCUS**](https://arxiv.org/abs/2608.01847), a lightweight scale-learning method for MXFP4 and NVFP4 quantization, is released.
+- <time class="news-date" datetime="2026-07">Jul 2026:</time> We open-sourced [**AngelSpec**](https://github.com/Tencent/AngelSpec) ([paper](https://arxiv.org/abs/2607.25852)), a production-grade drafter training framework, and released **Hy3**'s [**MTP**](https://huggingface.co/tencent/Hy3) and [**DFly**](https://huggingface.co/AngelSlim/Hy3-DFly-Block8) drafters.
+- <time class="news-date" datetime="2026-07">Jul 2026:</time> [**CoSA**](https://arxiv.org/abs/2607.25291), proxy-kernel co-designed sparse attention, is released — up to **2.53×** faster prefill at 128K.
+- <time class="news-date" datetime="2026-07">Jul 2026:</time> We supported DFlash for [**HunyuanOCR-1.5**](https://arxiv.org/abs/2607.04884) — up to **2.14×** faster OCR decoding in vLLM.
+- <time class="news-date" datetime="2026-06">Jun 2026:</time> [**IDPruner**](https://arxiv.org/abs/2602.13315) and [**SA-MAP**](https://doi.org/10.20944/preprints202606.0741.v1), token compression for vision and speech LLMs, are released.
+- <time class="news-date" datetime="2026-05">May 2026:</time> We supported 2-bit QAT with distillation for the [**Hy-MT2**](https://arxiv.org/abs/2605.22064) translation models.
+- <time class="news-date" datetime="2026-01">Jan 2026:</time> [**ERTACache**](https://arxiv.org/abs/2508.21091), a cache-reuse method for diffusion inference, was accepted at <span class="venue">ICLR 2026</span>.
 
 </div>
 
-# 📝 Selected Publications
+# Selected Publications
 
 The full list is available on my [Google Scholar]({{ site.author.googlescholar }}).
 {: .pub-note}
@@ -348,7 +344,7 @@ The full list is available on my [Google Scholar]({{ site.author.googlescholar }
 
 **Hong Liu**, Rui Cen, Junhan Shi, Lin Niu, Runzhi Fan, Zhaojing Zhou, Haodi Lei, Jiebin Zhang, Saiyong Yang, Junqiang Zheng, Zhenghai Xue, Guanghua Yu, Jianchen Zhu
 
-[**Code**](https://github.com/Tencent/AngelSpec)
+[**Code**](https://github.com/Tencent/AngelSpec) · [**Model Weights**](https://huggingface.co/AngelSlim/Hy4-flash-DFly2-B6)
 
 - **TL;DR**: On Hy4 flash, DFly2 beats DFlash and DSpark across 19 benchmarks, averaging 12% and 30% faster than DSpark on long-context and agentic tasks, with up to 4.2× speedup.
 </div>
@@ -385,6 +381,25 @@ The full list is available on my [Google Scholar]({{ site.author.googlescholar }
 **Hong Liu**, Yuan Cheng, Lin Niu, Yi Su, Yufei Xue, Anmin Liu, Guanghua Yu, Jianchen Zhu
 
 - **TL;DR**: A training-free, drop-in DSA indexer that shares one prefix scan across nearby queries, speeding up indexing by up to 4× and end-to-end inference by up to 1.6×.
+</div>
+</div>
+
+<div class='paper-box' id='d-cut'>
+<div class='paper-box-image'><div>
+  <div class="badge">ICLR 2027</div>
+  <a class="image-popup" href="images/teasers/d-cut.svg" title="D-cut: Adaptive verification depth across requests">
+    <img src="images/teasers/d-cut.svg" alt="D-cut keeps different draft prefix lengths for three requests sharing one verification budget" width="100%">
+  </a>
+</div></div>
+<div class='paper-box-text' markdown="1">
+
+[D-cut: Adaptive Verification Depth Pruning for Batched Speculative Decoding](https://arxiv.org/abs/2607.14647)
+
+Tianyu Liu, Yuhao Shen, Rui Cen, Junhan Shi, Jiebin Zhang, Guangshuo Qin, **Hong Liu**, Song Liu, Guanghua Yu, Jianchen Zhu
+
+[**vLLM PR**](https://github.com/vllm-project/vllm/pull/47131) · [**Docs**](https://angelslim.readthedocs.io/zh-cn/latest/dcut.html)
+
+- **TL;DR**: D-cut uses draft confidence and measured verification costs to decide how many tokens to verify per request. With 16-token blocks at high concurrency, average speedup over autoregressive decoding rises from 1.26× (DFlash) to 1.65×.
 </div>
 </div>
 
@@ -437,7 +452,7 @@ Xianglong Yan, **Hong Liu**<sup>*</sup>, Chengzhu Bao, Tianao Zhang, Guanghua Yu
 
 **Hong Liu**, Rui Cen, Junhan Shi, Guangshuo Qin, Jiebin Zhang, Tianyu Liu, Runzhi Fan, Guoliang Zhao, Ruobing Xie, Kai Zhang, Song Liu, Guanghua Yu, Jianchen Zhu
 
-[**Code**](https://github.com/Tencent/AngelSpec) · [**Docs**](https://angelspec.readthedocs.io)
+[**Code**](https://github.com/Tencent/AngelSpec) · [**Docs**](https://angelspec.readthedocs.io) · [**Model Weights**](https://huggingface.co/collections/AngelSlim/angelspec)
 
 - **TL;DR**: A production-grade, large-scale training framework unifying MTP and block-parallel speculative decoding; its DFly drafter lifts accepted length by about 30% on Hy3-A21B, for a 1.98–2.40× speedup at concurrency 4–64.
 </div>
@@ -517,7 +532,7 @@ Chao Zeng, Songwei Liu, Yusheng Xie, **Hong Liu**, Xiaojian Wang, Miao Wei, Shu 
 </div>
 </div>
 
-# 💼 Work Experiences
+# Work Experience
 
 <div class="experience-grid">
   <div class="experience-card highlight">
@@ -539,42 +554,44 @@ Chao Zeng, Songwei Liu, Yusheng Xie, **Hong Liu**, Xiaojian Wang, Miao Wei, Shu 
     </div>
   </div>
 
-  <div class="experience-card">
+  <div class="experience-card" id="bytedance">
     <div class="company-logo"><img src="images/logos/bytedance.svg" alt="ByteDance logo"></div>
     <div class="experience-content">
       <div class="experience-header">
         <div>
-          <div class="experience-company">ByteDance · Data</div>
-          <div class="experience-role">AI Platform · High-Performance Computing</div>
+          <div class="experience-company">ByteDance · AI Platform</div>
+          <div class="experience-role">Algorithm Engineer, LLM &amp; AIGC Optimization</div>
         </div>
         <div class="experience-date">2024.01 - 2025.10</div>
       </div>
       <ul>
-        <li><em>AIGC.</em> Accelerated image and video generation models with quantization, sparsity, and cache optimization.</li>
-        <li><em>LLM.</em> Accelerated server-side inference with model compression and speculative decoding, and on-device inference with quantization, sparsity, and lightweight architecture design and training.</li>
+        <li><em>LLM compression.</em> Developed <strong>adaptive mixed-bit PTQ</strong> and <strong>lightweight QAT</strong>. Built a unified deployment toolchain for open-source and in-house LLMs.</li>
+        <li><em>On-device LLMs.</em> Supported TikTok, Douyin, and Toutiao, enabling <strong>ByteDance’s first on-device LLM deployment</strong> with 5× compression and no accuracy loss.</li>
+        <li><em>Mobile VLMs.</em> Developed lightweight VLMs with low-bit pretraining, visual token compression, and trainable sparse attention.</li>
+        <li><em>Server-side AIGC.</em> Optimized DiT inference across GPUs, NPUs, and MLUs through quantization, sparse attention, and feature caching. Achieved a <strong>30%+ end-to-end speedup</strong> for a production video model.</li>
       </ul>
     </div>
   </div>
 
-  <div class="experience-card">
+  <div class="experience-card" id="huawei">
     <div class="company-logo"><img src="images/logos/huawei.svg" alt="Huawei logo"></div>
     <div class="experience-content">
       <div class="experience-header">
         <div>
-          <div class="experience-company">Huawei · HiSilicon</div>
-          <div class="experience-role">AI Perception and CPU Energy Efficiency</div>
+          <div class="experience-company">Huawei</div>
+          <div class="experience-role">Senior Algorithm Engineer</div>
         </div>
         <div class="experience-date">2020.07 - 2024.01</div>
       </div>
       <ul>
-        <li><em>Perception.</em> Researched AI perception and sensor algorithms.</li>
-        <li><em>Power.</em> Optimized CPU energy efficiency.</li>
+        <li><em>On-device AI.</em> Developed perception models and sensor processing algorithms for Huawei-designed chips, from requirements analysis and system design to prototyping and on-device deployment.</li>
+        <li><em>CPU energy efficiency.</em> Helped build a framework to evaluate CPU microarchitectures on real workloads. Improved performance and energy efficiency through hardware–software co-design.</li>
       </ul>
     </div>
   </div>
 </div>
 
-# 🧰 Skills
+# Skills
 
 <div class="skills-wrap">
 <div class="skills-grid">
@@ -597,7 +614,7 @@ Chao Zeng, Songwei Liu, Yusheng Xie, **Hong Liu**, Xiaojian Wang, Miao Wei, Shu 
 </div>
 </div>
 
-# 📖 Education
+# Education
 
 <div class="experience-grid">
   <div class="experience-card edu-card">
@@ -606,7 +623,7 @@ Chao Zeng, Songwei Liu, Yusheng Xie, **Hong Liu**, Xiaojian Wang, Miao Wei, Shu 
       <div class="experience-header">
         <div>
           <div class="experience-company">Tsinghua University</div>
-          <div class="experience-role">M.S. in Electronic Science and Technology</div>
+          <div class="experience-role">M.S. in Electronic Science and Technology <strong title="Rank in major">Rank: 1/56</strong></div>
         </div>
         <div class="experience-date">2017.09 - 2020.06</div>
       </div>
@@ -619,7 +636,7 @@ Chao Zeng, Songwei Liu, Yusheng Xie, **Hong Liu**, Xiaojian Wang, Miao Wei, Shu 
       <div class="experience-header">
         <div>
           <div class="experience-company">University of Electronic Science and Technology of China (UESTC)</div>
-          <div class="experience-role">B.S. in Electronic Information Science and Technology</div>
+          <div class="experience-role">B.S. in Electronic Information Science and Technology <strong title="Rank in major">Rank: 1/162</strong></div>
         </div>
         <div class="experience-date">2013.09 - 2017.06</div>
       </div>
@@ -627,7 +644,7 @@ Chao Zeng, Songwei Liu, Yusheng Xie, **Hong Liu**, Xiaojian Wang, Miao Wei, Shu 
   </div>
 </div>
 
-# 📬 Contact
+# Contact
 
 <div class="contact-wrap">
 <div class="contact-grid">
