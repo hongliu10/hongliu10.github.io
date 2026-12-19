@@ -22,10 +22,21 @@ layout: compress
         <div class="page__inner-wrap">
           <section class="page__content" itemprop="text">
             {{ content }}
+            {% if page.last_updated %}
+              <footer class="last-updated">
+                Last updated: <time datetime="{{ page.last_updated | date: '%Y-%m' }}">{{ page.last_updated | date: '%B %Y' }}</time>
+              </footer>
+            {% endif %}
           </section>
         </div>
       </article>
     </div>
+
+    <button id="back-to-top" type="button" aria-label="Back to Top" title="Back to Top">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20V4m-7 7 7-7 7 7"/>
+      </svg>
+    </button>
 
     {% include scripts.html %}
 

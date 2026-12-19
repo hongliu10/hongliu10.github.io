@@ -4,6 +4,7 @@
   if (!nav || !menu) return;
 
   const button = nav.querySelector('button');
+  const backToTop = document.getElementById('back-to-top');
   const sections = Array.from(nav.querySelectorAll('a'), link => ({
     link,
     target: document.getElementById(link.hash.slice(1))
@@ -24,7 +25,7 @@
     const link = event.target.closest('#site-nav a');
     if (link) {
       destination = link.hash;
-      highlightSection();
+      updateNavigation();
     }
     if (!menu.classList.contains('hidden')) closeMenu();
   });
@@ -38,14 +39,23 @@
     if (event.relatedTarget && !nav.contains(event.relatedTarget)) closeMenu();
   });
 
-  // At the bottom, several short sections may share the same scroll position.
+  backToTop?.addEventListener('click', () => {
+    destination = '';
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    sections[0]?.link.focus({ preventScroll: true });
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
   let current;
-  function highlightSection() {
+  function updateNavigation() {
+    backToTop?.classList.toggle('is-visible', window.scrollY > 600);
     const top = nav.getBoundingClientRect().bottom + 24;
     let active = sections[0];
     for (const section of sections) {
       if (section.target.getBoundingClientRect().top <= top) active = section;
     }
+    // At the bottom, several short sections may share the same scroll position.
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
       active = sections.find(({ link, target }) =>
         link.hash === destination && target.getBoundingClientRect().top >= 0
@@ -67,12 +77,12 @@
         window.updateNav();
       } while (menu.childElementCount < previousCount);
     }
-    highlightSection();
+    updateNavigation();
   }
 
-  window.addEventListener('scroll', highlightSection, { passive: true });
+  window.addEventListener('scroll', updateNavigation, { passive: true });
   if ('ResizeObserver' in window) new ResizeObserver(fitMenu).observe(nav);
   else window.addEventListener('resize', fitMenu);
   window.addEventListener('load', fitMenu);
-  highlightSection();
+  updateNavigation();
 })();
