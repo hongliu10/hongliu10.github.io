@@ -111,6 +111,8 @@ redirect_from:
   color:#64748b;
   white-space:nowrap;
 }
+/* GitHub Pages' Kramdown wraps the text after a leading <time> in a paragraph. */
+.news-scroll .news-date + p{ display:inline; margin:0; }
 .page__content .news-scroll .venue,
 .page__content .text-accent{ color:#c01818; font-weight:700; }
 .page__content .news-scroll .venue{ white-space:nowrap; }
