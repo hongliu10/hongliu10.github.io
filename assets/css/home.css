@@ -359,6 +359,16 @@
   font-size: 1.05em;
   white-space: nowrap;
 }
+.paper-box-text .co-first {
+  color: #b42327;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.paper-authors sup.co-first {
+  margin-inline-start: .07em;
+  font-size: 1.08em;
+  top: -.18em;
+}
 .paper-links {
   display: flex;
   flex-wrap: wrap;

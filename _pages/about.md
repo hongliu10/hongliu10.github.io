@@ -197,10 +197,10 @@ Yi Su, **Hong Liu**, Guanghua Yu, Jianchen Zhu
 
 [FOCUS: FP4 Optimization via Coupled-Relaxation and Dual-Granularity Scaling](https://arxiv.org/abs/2608.01847)
 
-Xianglong Yan, **Hong Liu**<sup>*</sup>, Chengzhu Bao, Tianao Zhang, Guanghua Yu, Jianchen Zhu, Yulun Zhang
+Xianglong Yan, <strong>Hong Liu<sup class="co-first" title="Co-first author">*</sup></strong>, Chengzhu Bao, Tianao Zhang, Guanghua Yu, Jianchen Zhu, Yulun Zhang
 {: .paper-authors}
 
-[Code](https://github.com/Tencent/AngelSlim) <span class="paper-role">Role: co-first author · <sup>*</sup> equal contribution</span>
+[Code](https://github.com/Tencent/AngelSlim) <span class="paper-role"><strong class="co-first">* Co-first author</strong> (equal contribution)</span>
 {: .paper-links}
 
 - **TL;DR**: Frees the never-stored quantization scale from the hardware format and learns it end-to-end at sub-block granularity, recovering 98.2% of FP16 accuracy on Qwen3-4B under NVFP4 with no inference overhead.
@@ -260,10 +260,10 @@ Xianglong Yan, **Hong Liu**<sup>*</sup>, Chengzhu Bao, Tianao Zhang, Guanghua Yu
 
 [ERTACache: Error Rectification and Timesteps Adjustment for Efficient Diffusion](https://arxiv.org/abs/2508.21091)
 
-Xurui Peng, Chenqian Yan, **Hong Liu**<sup>*</sup>, Rui Ma, Fangmin Chen, Xing Wang, Zhihua Wu, Songwei Liu, Mingbao Lin
+Xurui Peng, Chenqian Yan, <strong>Hong Liu<sup class="co-first" title="Co-first author">*</sup></strong>, Rui Ma, Fangmin Chen, Xing Wang, Zhihua Wu, Songwei Liu, Mingbao Lin
 {: .paper-authors}
 
-Role: co-first author · <sup>*</sup> equal contribution
+<strong class="co-first">* Co-first author</strong> (equal contribution)
 {: .paper-role}
 
 - **TL;DR**: Decomposes diffusion caching error into feature-shift and step-amplification components and rectifies both, reaching up to 2× speedup with preserved or improved visual quality, including on Wan2.1 video generation.
