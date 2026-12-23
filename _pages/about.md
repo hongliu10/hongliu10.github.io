@@ -3,7 +3,7 @@ permalink: /
 title: ""
 excerpt: ""
 author_profile: true
-last_updated: "2026-12-20"
+last_updated: "2026-12-24"
 redirect_from: 
   - /about/
   - /about.html
@@ -64,17 +64,17 @@ Previously, I optimized LLM and AIGC inference across mobile and cloud platforms
 <div class="news-scroll" role="region" aria-labelledby="news">
 <div id="news-list" markdown="1">
 
-- <time class="news-date" datetime="2026-12">Dec 2026:</time> [**GroupIndex**](https://openreview.net/forum?id=xXjBJrb3pJ), a learned surrogate indexer for million-token DSA prefill, was accepted at <span class="venue">ICLR 2027</span>.
-- <time class="news-date" datetime="2026-12">Dec 2026:</time> [**D-cut**](https://arxiv.org/abs/2607.14647), adaptive verification depth pruning for batched speculative decoding, was accepted at <span class="venue">ICLR 2027</span>.
-- <time class="news-date" datetime="2026-11">Nov 2026:</time> [**PIVOT**](https://arxiv.org/abs/2607.24593), training-free Query-Group Indexing for DSA, was accepted at <span class="venue">AAAI 2027</span>.
+- <time class="news-date" datetime="2026-12">Dec 2026:</time> [**GroupIndex**](https://openreview.net/forum?id=xXjBJrb3pJ), a learned surrogate indexer for million-token DSA prefill, is accepted at <span class="venue">ICLR 2027</span>.
+- <time class="news-date" datetime="2026-12">Dec 2026:</time> [**D-cut**](https://arxiv.org/abs/2607.14647), adaptive verification depth pruning for batched speculative decoding, is accepted at <span class="venue">ICLR 2027</span>.
+- <time class="news-date" datetime="2026-12">Dec 2026:</time> [**PIVOT**](https://arxiv.org/abs/2607.24593), training-free Query-Group Indexing for DSA, is accepted at <span class="venue">AAAI 2027 Oral</span>.
 - <time class="news-date" datetime="2026-11">Nov 2026:</time> We designed and open-sourced [**DFly2**](https://arxiv.org/abs/2611.34776), <span class="text-accent"><a href="https://huggingface.co/tencent/Hy4">Hy4</a>’s built-in drafter</span> — up to **4.2×** faster in agentic, long-context serving.
-- <time class="news-date" datetime="2026-08">Aug 2026:</time> [**FOCUS**](https://arxiv.org/abs/2608.01847), a lightweight scale-learning method for MXFP4 and NVFP4 quantization, was released.
+- <time class="news-date" datetime="2026-08">Aug 2026:</time> [**FOCUS**](https://arxiv.org/abs/2608.01847), a lightweight scale-learning method for MXFP4 and NVFP4 quantization, is released.
 - <time class="news-date" datetime="2026-07">Jul 2026:</time> We open-sourced [**AngelSpec**](https://github.com/Tencent/AngelSpec) ([paper](https://arxiv.org/abs/2607.25852)), a production-grade drafter training framework, and released **Hy3**’s [**MTP**](https://huggingface.co/tencent/Hy3) and [**DFly**](https://huggingface.co/AngelSlim/Hy3-DFly-Block8) drafters.
-- <time class="news-date" datetime="2026-07">Jul 2026:</time> [**CoSA**](https://arxiv.org/abs/2607.25291), proxy-kernel co-designed sparse attention, was released — up to **2.53×** faster prefill at 128K.
+- <time class="news-date" datetime="2026-07">Jul 2026:</time> [**CoSA**](https://arxiv.org/abs/2607.25291), proxy-kernel co-designed sparse attention, is released — up to **2.53×** faster prefill at 128K.
 - <time class="news-date" datetime="2026-07">Jul 2026:</time> We supported DFlash for [**HunyuanOCR-1.5**](https://arxiv.org/abs/2607.04884) — up to **2.14×** faster OCR decoding in vLLM.
 - <time class="news-date" datetime="2026-06">Jun 2026:</time> [**IDPruner**](https://arxiv.org/abs/2602.13315) and [**SA-MAP**](https://doi.org/10.20944/preprints202606.0741.v1), token compression methods for vision and speech LLMs, were released.
 - <time class="news-date" datetime="2026-05">May 2026:</time> We supported 2-bit QAT with distillation for the [**Hy-MT2**](https://arxiv.org/abs/2605.22064) translation models.
-- <time class="news-date" datetime="2026-01">Jan 2026:</time> [**ERTACache**](https://arxiv.org/abs/2508.21091), a cache-reuse method for diffusion inference, was accepted at <span class="venue">ICLR 2026</span>.
+- <time class="news-date" datetime="2026-01">Jan 2026:</time> [**ERTACache**](https://arxiv.org/abs/2508.21091), a cache-reuse method for diffusion inference, is accepted at <span class="venue">ICLR 2026</span>.
 
 </div>
 <button class="news-toggle" type="button" aria-expanded="false" aria-controls="news-list" hidden>
@@ -129,9 +129,9 @@ The full list is available on my [Google Scholar]({{ site.author.googlescholar }
 </div>
 </div>
 
-<div class='paper-box'>
+<div class='paper-box' id='pivot'>
 <div class='paper-box-image'><div>
-  <div class="badge">AAAI 2027</div>
+  <div class="badge">AAAI 2027 (Oral)</div>
   <a class="image-popup" href="images/pivot.png" title="PIVOT: One shared prefix scan">
     <img src="images/teasers/pivot.svg" alt="View full PIVOT figure: nearby queries share one prefix scan" width="100%">
   </a>
@@ -142,6 +142,9 @@ The full list is available on my [Google Scholar]({{ site.author.googlescholar }
 
 **Hong Liu**, Yuan Cheng, Lin Niu, Yi Su, Yufei Xue, Anmin Liu, Guanghua Yu, Jianchen Zhu
 {: .paper-authors}
+
+Accepted for Oral Presentation
+{: .text-accent}
 
 - **TL;DR**: A training-free, drop-in DSA indexer that shares one prefix scan across nearby queries, speeding up indexing by up to 4× and end-to-end inference by up to 1.6×.
 </div>
