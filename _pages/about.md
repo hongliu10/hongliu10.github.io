@@ -64,9 +64,9 @@ Previously, I optimized LLM and AIGC inference across mobile and cloud platforms
 <div class="news-scroll" role="region" aria-labelledby="news">
 <div id="news-list" markdown="1">
 
+- <time class="news-date" datetime="2026-12">Dec 2026:</time> [**PIVOT**](https://arxiv.org/abs/2607.24593), training-free Query-Group Indexing for DSA, is accepted at <span class="venue">AAAI 2027 Oral</span>.
 - <time class="news-date" datetime="2026-12">Dec 2026:</time> [**GroupIndex**](https://openreview.net/forum?id=xXjBJrb3pJ), a learned surrogate indexer for million-token DSA prefill, is accepted at <span class="venue">ICLR 2027</span>.
 - <time class="news-date" datetime="2026-12">Dec 2026:</time> [**D-cut**](https://arxiv.org/abs/2607.14647), adaptive verification depth pruning for batched speculative decoding, is accepted at <span class="venue">ICLR 2027</span>.
-- <time class="news-date" datetime="2026-12">Dec 2026:</time> [**PIVOT**](https://arxiv.org/abs/2607.24593), training-free Query-Group Indexing for DSA, is accepted at <span class="venue">AAAI 2027 Oral</span>.
 - <time class="news-date" datetime="2026-11">Nov 2026:</time> We designed and open-sourced [**DFly2**](https://arxiv.org/abs/2611.34776), <span class="text-accent"><a href="https://huggingface.co/tencent/Hy4">Hy4</a>’s built-in drafter</span> — up to **4.2×** faster in agentic, long-context serving.
 - <time class="news-date" datetime="2026-08">Aug 2026:</time> [**FOCUS**](https://arxiv.org/abs/2608.01847), a lightweight scale-learning method for MXFP4 and NVFP4 quantization, is released.
 - <time class="news-date" datetime="2026-07">Jul 2026:</time> We open-sourced [**AngelSpec**](https://github.com/Tencent/AngelSpec) ([paper](https://arxiv.org/abs/2607.25852)), a production-grade drafter training framework, and released **Hy3**’s [**MTP**](https://huggingface.co/tencent/Hy3) and [**DFly**](https://huggingface.co/AngelSlim/Hy3-DFly-Block8) drafters.
