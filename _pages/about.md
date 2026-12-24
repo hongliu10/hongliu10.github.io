@@ -64,6 +64,7 @@ Previously, I optimized LLM and AIGC inference across mobile and cloud platforms
 <div class="news-scroll" role="region" aria-labelledby="news">
 <div id="news-list" markdown="1">
 
+- <time class="news-date" datetime="2026-12">Dec 2026:</time> We supported **DFly2.1** for the newly released [**Hy4.1 flash**](https://huggingface.co/tencent/Hy4.1-flash).
 - <time class="news-date" datetime="2026-12">Dec 2026:</time> [**PIVOT**](https://arxiv.org/abs/2607.24593), training-free Query-Group Indexing for DSA, is accepted at <span class="venue">AAAI 2027 Oral</span>.
 - <time class="news-date" datetime="2026-12">Dec 2026:</time> [**GroupIndex**](https://openreview.net/forum?id=xXjBJrb3pJ), a learned surrogate indexer for million-token DSA prefill, is accepted at <span class="venue">ICLR 2027</span>.
 - <time class="news-date" datetime="2026-12">Dec 2026:</time> [**D-cut**](https://arxiv.org/abs/2607.14647), adaptive verification depth pruning for batched speculative decoding, is accepted at <span class="venue">ICLR 2027</span>.
