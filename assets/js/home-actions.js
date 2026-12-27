@@ -1,28 +1,55 @@
 (() => {
-  const toggle = document.querySelector('.news-toggle');
-  const olderNews = Array.from(document.querySelectorAll('#news-list > ul > li')).slice(5);
+  function setupListToggle(toggle, extraItems, headingId, moreLabel) {
+    if (!toggle || !extraItems.length) return;
 
-  if (toggle && olderNews.length) {
     const label = toggle.querySelector('span');
+    const heading = document.getElementById(headingId);
+    const linkedItem = () => extraItems.find(item => item.id && `#${item.id}` === location.hash);
+
     function setExpanded(expanded) {
-      for (const item of olderNews) item.hidden = !expanded;
+      for (const item of extraItems) item.hidden = !expanded;
       toggle.setAttribute('aria-expanded', String(expanded));
-      label.textContent = expanded ? 'Show less' : 'View all news';
+      label.textContent = expanded ? 'Show less' : moreLabel;
     }
 
-    setExpanded(false);
+    // Keep direct links to papers working on page load and during navigation.
+    setExpanded(Boolean(linkedItem()));
     toggle.hidden = false;
+    window.addEventListener('hashchange', () => {
+      const item = linkedItem();
+      if (!item?.hidden) return;
+      setExpanded(true);
+      item.scrollIntoView();
+    });
+
     toggle.addEventListener('click', event => {
       const expand = toggle.getAttribute('aria-expanded') === 'false';
       setExpanded(expand);
-      // Newly revealed links precede the button in the tab order.
-      if (expand && event.detail === 0) {
-        olderNews[0].querySelector('a')?.focus({ preventScroll: true });
+      if (expand) {
+        // Newly revealed links precede the button in the tab order.
+        if (event.detail === 0) extraItems[0].querySelector('a')?.focus({ preventScroll: true });
+        extraItems[0].scrollIntoView({ block: 'nearest' });
+        return;
       }
-      const target = expand ? olderNews[0] : document.getElementById('news');
-      target.scrollIntoView({ block: 'nearest' });
+
+      if (linkedItem()) history.replaceState(history.state, '', `#${headingId}`);
+      if (event.detail === 0) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+      const smooth = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+      heading.scrollIntoView({ block: 'nearest', behavior: smooth ? 'smooth' : 'auto' });
     });
   }
+
+  const olderNews = Array.from(document.querySelectorAll('#news-list > ul > li')).slice(5);
+  setupListToggle(document.querySelector('.news-toggle'), olderNews, 'news', 'View all news');
+
+  // Keep the full list in publication order, even when the highlighted papers are not consecutive.
+  const papers = Array.from(document.querySelectorAll('#publications-list > .paper-box'));
+  const featured = papers.filter(paper => ['first', 'co-first'].includes(paper.dataset.authorRole)).slice(0, 5);
+  const morePapers = papers.filter(paper => !featured.includes(paper));
+  setupListToggle(document.querySelector('.publications-toggle'), morePapers, 'selected-publications', 'Show more publications');
 
   for (const copy of document.querySelectorAll('.copy-email')) {
     const address = copy.closest('li').querySelector('.email-address');

@@ -251,7 +251,7 @@
 }
 
 /* Keep the content usable without JavaScript; only show wired controls. */
-.news-toggle:not([hidden]), .copy-email:not([hidden]) {
+.list-toggle:not([hidden]), .copy-email:not([hidden]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -260,6 +260,17 @@
   background: transparent;
   cursor: pointer;
 }
+.list-toggle {
+  gap: .35rem;
+  min-height: 2.25rem;
+  color: var(--accent);
+  font-size: .95rem;
+  font-weight: 600;
+  text-underline-offset: .18em;
+  overflow-anchor: none;
+}
+.list-toggle:is(:hover, :focus-visible) span { text-decoration: underline; }
+.list-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 
 /* Hanging dates keep wrapped announcements aligned on wide screens. */
 .news-scroll ul { margin: 0; padding: 0; list-style: none; }
@@ -283,20 +294,10 @@
 .news-scroll :is(.venue, .text-accent) { color: #c01818; }
 .news-scroll .venue { white-space: nowrap; font-weight: 700; }
 .page__content .text-accent a { color: inherit; text-decoration-color: currentColor; }
-.news-toggle {
-  gap: .35rem;
-  min-height: 2.25rem;
-  color: var(--accent);
-  font-size: .95rem;
-  font-weight: 600;
-  text-underline-offset: .18em;
-  overflow-anchor: none;
-}
-.news-toggle:is(:hover, :focus-visible) span { text-decoration: underline; }
-.news-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 
 /* Publications */
 .page__content .pub-note { margin: 0; color: var(--muted); font-size: .95rem; }
+.page__content .paper-box[hidden] { display: none; }
 .page__content .paper-box {
   display: grid;
   grid-template-columns: 26% minmax(0, 1fr);
@@ -510,7 +511,7 @@
   }
 }
 @media (pointer: coarse) {
-  .news-toggle { min-height: 44px; }
+  .list-toggle { min-height: 44px; }
   .copy-email { width: 44px; height: 44px; }
 }
 .contact-card { padding: 1.15rem 1.35rem; border-radius: var(--card-radius); background: var(--wash); }
@@ -550,7 +551,8 @@
 #back-to-top.is-visible { visibility: visible; opacity: 1; }
 #back-to-top:is(:hover, :focus-visible) { background: var(--wash); border-color: var(--accent); }
 @media print {
-  #back-to-top { display: none; }
+  #back-to-top, .list-toggle:not([hidden]) { display: none; }
+  .page__content .paper-box[hidden] { display: grid; }
 }
 @media (prefers-reduced-motion: reduce) {
   #main, .masthead { animation: none; }

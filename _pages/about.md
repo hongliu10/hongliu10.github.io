@@ -78,12 +78,7 @@ Previously, I optimized LLM and AIGC inference across mobile and cloud platforms
 - <time class="news-date" datetime="2026-01">Jan 2026:</time> [**ERTACache**](https://arxiv.org/abs/2508.21091), a cache-reuse method for diffusion inference, is accepted at <span class="venue">ICLR 2026</span>.
 
 </div>
-<button class="news-toggle" type="button" aria-expanded="false" aria-controls="news-list" hidden>
-  <span>View all news</span>
-  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 4v16m-6-6 6 6 6-6"/>
-  </svg>
-</button>
+{% include list-toggle.html name="news" %}
 </div>
 
 # Selected Publications
@@ -91,7 +86,8 @@ Previously, I optimized LLM and AIGC inference across mobile and cloud platforms
 The full list is available on my [Google Scholar]({{ site.author.googlescholar }}).
 {: .pub-note}
 
-<div class='paper-box'>
+<div id="publications-list" role="region" aria-labelledby="selected-publications">
+<div class='paper-box' id='dfly2' data-author-role='first'>
 <div class='paper-box-image'><div>
   <div class="badge">arXiv 2026</div>
   <a class="image-popup" href="images/dfly2.svg" title="DFly2: KV and index sharing">
@@ -112,7 +108,7 @@ The full list is available on my [Google Scholar]({{ site.author.googlescholar }
 </div>
 </div>
 
-<div class='paper-box'>
+<div class='paper-box' id='groupindex' data-author-role='first'>
 <div class='paper-box-image'><div>
   <div class="badge">ICLR 2027</div>
   <a class="image-popup" href="images/groupindex.png" title="GroupIndex: Learned cross-query indexing">
@@ -130,7 +126,7 @@ The full list is available on my [Google Scholar]({{ site.author.googlescholar }
 </div>
 </div>
 
-<div class='paper-box' id='pivot'>
+<div class='paper-box' id='pivot' data-author-role='first'>
 <div class='paper-box-image'><div>
   <div class="badge">AAAI 2027 (Oral)</div>
   <a class="image-popup" href="images/pivot.png" title="PIVOT: One shared prefix scan">
@@ -172,7 +168,7 @@ Tianyu Liu, Yuhao Shen, Rui Cen, Junhan Shi, Jiebin Zhang, Guangshuo Qin, **Hong
 </div>
 </div>
 
-<div class='paper-box'>
+<div class='paper-box' id='d-quant'>
 <div class='paper-box-image'><div>
   <div class="badge">arXiv 2026</div>
   <a class="image-popup" href="images/dquant.png" title="D-Quant: Driftable entropy coding for KV cache quantization">
@@ -190,7 +186,7 @@ Yi Su, **Hong Liu**, Guanghua Yu, Jianchen Zhu
 </div>
 </div>
 
-<div class='paper-box'>
+<div class='paper-box' id='focus' data-author-role='co-first'>
 <div class='paper-box-image'><div>
   <div class="badge">arXiv 2026</div>
   <a class="image-popup" href="images/focus.png" title="FOCUS: Coupled-relaxation and dual-granularity scaling">
@@ -211,7 +207,7 @@ Xianglong Yan, <strong>Hong Liu<sup class="co-first" title="Co-first author">*</
 </div>
 </div>
 
-<div class='paper-box'>
+<div class='paper-box' id='angelspec' data-author-role='first'>
 <div class='paper-box-image'><div>
   <div class="badge">arXiv 2026</div>
   <a class="image-popup" href="images/angelspec.png" title="AngelSpec: DFly drafter architecture">
@@ -232,7 +228,7 @@ Xianglong Yan, <strong>Hong Liu<sup class="co-first" title="Co-first author">*</
 </div>
 </div>
 
-<div class='paper-box'>
+<div class='paper-box' id='sa-map' data-author-role='first'>
 <div class='paper-box-image'><div>
   <div class="badge">Preprint 2026</div>
   <a class="image-popup" href="images/samap.png" title="SA-MAP: Attention-guided speech token merging and pruning">
@@ -253,7 +249,7 @@ Xianglong Yan, <strong>Hong Liu<sup class="co-first" title="Co-first author">*</
 </div>
 </div>
 
-<div class='paper-box'>
+<div class='paper-box' id='ertacache' data-author-role='co-first'>
 <div class='paper-box-image'><div>
   <div class="badge">ICLR 2026</div>
   <a class="image-popup" href="images/ertacache.png" title="ERTACache: Residual correction and timestep adjustment">
@@ -295,7 +291,7 @@ Chao Zeng, Songwei Liu, Yusheng Xie, **Hong Liu**, Xiaojian Wang, Miao Wei, Shu 
 </div>
 </div>
 
-<div class='paper-box' id='l-mpc'>
+<div class='paper-box' id='l-mpc' data-author-role='first'>
 <div class='paper-box-image'><div>
   <div class="badge">DAC 2019</div>
   <a class="image-popup" href="images/teasers/l-mpc.svg" title="L-MPC: Multi-level prediction and correction">
@@ -312,6 +308,8 @@ Chao Zeng, Songwei Liu, Yusheng Xie, **Hong Liu**, Xiaojian Wang, Miao Wei, Shu 
 - **TL;DR**: L-MPC combines table lookups with adaptive-precision convolution to eliminate 77.4% of operations in a binary-weight hourglass network, speeding up landmark detection by 2.3×.
 </div>
 </div>
+</div>
+{% include list-toggle.html name="publications" %}
 
 # Work Experience
 
