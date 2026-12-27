@@ -359,6 +359,7 @@
 .paper-box-text p:first-child { font-size: 1.1rem; line-height: 1.4; text-wrap: balance; }
 .paper-box-text p:first-child a { font-weight: 700; color: var(--ink); text-decoration: none; }
 .paper-box-text p:first-child a:hover { color: var(--accent); text-decoration: underline; }
+.paper-title-phrase { display: inline-block; text-decoration: inherit; }
 .paper-box-text .paper-authors, .paper-box-text .paper-role {
   font-size: .9rem;
   color: #64748b;

@@ -96,7 +96,7 @@ The full list is available on my [Google Scholar]({{ site.author.googlescholar }
 </div></div>
 <div class='paper-box-text' markdown="1">
 
-[DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity](https://arxiv.org/abs/2611.34776)
+[DFly2: Turbocharging <span class="paper-title-phrase">Long-Context Speculative Decoding</span> by Sharing the Target's Sparsity](https://arxiv.org/abs/2611.34776)
 
 **Hong Liu**, Rui Cen, Junhan Shi, Lin Niu, Runzhi Fan, Zhaojing Zhou, Haodi Lei, Jiebin Zhang, Saiyong Yang, Junqiang Zheng, Zhenghai Xue, Guanghua Yu, Jianchen Zhu
 {: .paper-authors}
