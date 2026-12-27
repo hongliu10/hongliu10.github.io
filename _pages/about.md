@@ -66,7 +66,7 @@ Previously, I optimized LLM and AIGC inference across mobile and cloud platforms
 
 - <time class="news-date" datetime="2026-12">Dec 2026:</time> We supported **DFly2.1** for the newly released [**Hy4.1 flash**](https://huggingface.co/tencent/Hy4.1-flash).
 - <time class="news-date" datetime="2026-12">Dec 2026:</time> [**PIVOT**](https://arxiv.org/abs/2607.24593), training-free Query-Group Indexing for DSA, is accepted at <span class="venue">AAAI 2027 Oral</span>.
-- <time class="news-date" datetime="2026-12">Dec 2026:</time> [**GroupIndex**](https://openreview.net/forum?id=xXjBJrb3pJ), a learned surrogate indexer for million-token DSA prefill, is accepted at <span class="venue">ICLR 2027</span>.
+- <time class="news-date" datetime="2026-12">Dec 2026:</time> [**GroupIndex**](https://arxiv.org/abs/2612.37542), a learned surrogate indexer for million-token DSA prefill, is accepted at <span class="venue">ICLR 2027</span>.
 - <time class="news-date" datetime="2026-12">Dec 2026:</time> [**D-cut**](https://arxiv.org/abs/2607.14647), adaptive verification depth pruning for batched speculative decoding, is accepted at <span class="venue">ICLR 2027</span>.
 - <time class="news-date" datetime="2026-11">Nov 2026:</time> We designed and open-sourced [**DFly2**](https://arxiv.org/abs/2611.34776), <span class="text-accent"><a href="https://huggingface.co/tencent/Hy4">Hy4</a>’s built-in drafter</span> — up to **4.2×** faster in agentic, long-context serving.
 - <time class="news-date" datetime="2026-08">Aug 2026:</time> [**FOCUS**](https://arxiv.org/abs/2608.01847), a lightweight scale-learning method for MXFP4 and NVFP4 quantization, is released.
@@ -117,7 +117,7 @@ The full list is available on my [Google Scholar]({{ site.author.googlescholar }
 </div></div>
 <div class='paper-box-text' markdown="1">
 
-[GroupIndex: Accelerating Sparse Attention via Learned Cross-Query Indexing](https://openreview.net/forum?id=xXjBJrb3pJ)
+[GroupIndex: Accelerating Sparse Attention via Learned Cross-Query Indexing](https://arxiv.org/abs/2612.37542)
 
 **Hong Liu**, Junhan Shi, Lin Niu, Yi Su, Yuan Cheng, Guanghua Yu, Jianchen Zhu
 {: .paper-authors}
@@ -327,7 +327,7 @@ Chao Zeng, Songwei Liu, Yusheng Xie, **Hong Liu**, Xiaojian Wang, Miao Wei, Shu 
       <ul>
         <li><em>Speculative decoding.</em> Designed <a href="https://arxiv.org/abs/2611.34776">DFly2</a>, <strong>Hy4’s built-in drafter</strong>. Built <a href="https://github.com/Tencent/AngelSpec">AngelSpec</a>, a production-grade framework for training MTP and block-parallel drafters across the Hy3 and Hy4 series and mainstream open-source LLMs.</li>
         <li><em>Model compression.</em> Built PTQ and lightweight QAT frameworks for weights, activations, and the KV cache. Led the development of <a href="https://arxiv.org/abs/2608.01847">FOCUS</a> for FP4 quantization and <a href="https://doi.org/10.20944/preprints202606.0741.v1">SA-MAP</a> for speech token compression.</li>
-        <li><em>Sparse attention.</em> Accelerated DSA-style sparse LLMs for long-context inference by developing two cross-query indexing methods: <a href="https://arxiv.org/abs/2607.24593">PIVOT</a> and <a href="https://openreview.net/forum?id=xXjBJrb3pJ">GroupIndex</a>. In benchmarks at 1M tokens, GroupIndex achieved up to a <strong>1.92× end-to-end prefill speedup</strong>.</li>
+        <li><em>Sparse attention.</em> Accelerated DSA-style sparse LLMs for long-context inference by developing two cross-query indexing methods: <a href="https://arxiv.org/abs/2607.24593">PIVOT</a> and <a href="https://arxiv.org/abs/2612.37542">GroupIndex</a>. In benchmarks at 1M tokens, GroupIndex achieved up to a <strong>1.92× end-to-end prefill speedup</strong>.</li>
         <li><em>Production &amp; open source.</em> Optimized production inference for the <strong>Hy3 and Hy4</strong> series. Contributed compression and acceleration techniques for text, vision-language, and speech models to <a href="https://github.com/Tencent/AngelSlim">AngelSlim</a>.</li>
       </ul>
     </div>

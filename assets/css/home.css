@@ -261,16 +261,25 @@
   cursor: pointer;
 }
 .list-toggle {
-  gap: .35rem;
+  gap: .5rem;
   min-height: 2.25rem;
   color: var(--accent);
+  font-family: inherit;
   font-size: .95rem;
   font-weight: 600;
-  text-underline-offset: .18em;
   overflow-anchor: none;
 }
-.list-toggle:is(:hover, :focus-visible) span { text-decoration: underline; }
+.list-toggle svg {
+  flex: none;
+  border-radius: 50%;
+  background: #e8f2fc;
+}
+.list-toggle:is(:hover, :focus-visible) { color: #133e71; }
+.list-toggle:is(:hover, :focus-visible, :active) svg { background: #d3e6f9; }
 .list-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .list-toggle svg { transition: background-color .15s ease, transform .18s ease; }
+}
 
 /* Hanging dates keep wrapped announcements aligned on wide screens. */
 .news-scroll ul { margin: 0; padding: 0; list-style: none; }
